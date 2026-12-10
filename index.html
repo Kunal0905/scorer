@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scorer by Kunal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06183a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scorer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="app-version" content="5">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--tx:#14201a;--mu:#5d6b63;--ac:#1b7a43;--ac2:#e8f3ec;--bd:#d9e0db;--rd:#c0392b;--yl:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#18211b;--tx:#e8efe9;--mu:#93a39a;--ac:#3fb56e;--ac2:#1d2e24;--bd:#2a382f;--rd:#ef6f61;--yl:#e2b24c}}
+:root[data-theme="dark"]{--bg:#0f1511;--card:#18211b;--tx:#e8efe9;--mu:#93a39a;--ac:#3fb56e;--ac2:#1d2e24;--bd:#2a382f;--rd:#ef6f61;--yl:#e2b24c}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px 0;font-weight:600}
+button:active{transform:scale(.97)}
+.pri{background:var(--ac);color:#fff;border-color:var(--ac);width:100%;margin-top:14px;padding:13px}
+.big{font-size:44px;font-weight:800;line-height:1}.sub{color:var(--mu);font-size:14px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ev.on{background:var(--ac);color:#fff;border-color:var(--ac)}.w{color:var(--rd)}
+.run4{background:var(--ac2);color:var(--ac)}.run6{background:var(--ac);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color:var(--mu);text-align:right;font-weight:600}
+th:first-child,td:first-child{text-align:left}td{text-align:right;padding:5px 0;border-top:1px solid var(--bd)}
+.strike{color:var(--ac);font-weight:700}
+.feed{max-height:220px;overflow-y:auto;font-size:14px}.feed div{padding:5px 0;border-top:1px solid var(--bd)}.feed div:first-child{border:0}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700}
+.banner{background:var(--ac);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;margin-bottom:12px}
+.small{padding:9px 0;font-size:14px}.mu{color:var(--mu)}
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.fcb{background:var(--ac2);border-radius:10px;padding:8px 2px;text-align:center}.fcb b{display:block;font-size:19px;line-height:1.2}.fcb small{color:var(--mu);font-size:11px}.fcp{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.fcn{font-size:30px;font-weight:800;color:var(--ac);line-height:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 label{margin-top:0}.tmr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
+.parbox{border:1px dashed var(--bd);background:var(--ac2);border-radius:10px;padding:10px 12px}.parn{font-size:28px;font-weight:800;color:var(--ac);line-height:1}
+.dd{position:relative}
+.ddb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;text-align:left;font-weight:400;border-radius:10px;background:var(--bg)}
+.ddb:focus-visible,.ddo:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ddb .chev{color:var(--mu);transition:transform .15s}.dd.open .ddb{border-color:var(--ac)}.dd.open .chev{transform:rotate(180deg)}
+.ddc{display:flex;align-items:center;gap:10px;min-width:0}.ddc small{display:block;color:var(--mu);font-size:12px;line-height:1.3}
+.ddi{font-size:22px;width:30px;height:30px;display:grid;place-items:center;flex:none;background:var(--ac2);border-radius:9px}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:12px;max-height:340px;overflow-y:auto;box-shadow:0 10px 28px rgba(0,0,0,.2);padding:4px;display:none;margin:0}
+.dd.open .ddl{display:block}
+.ddo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border-radius:9px;cursor:pointer;list-style:none}
+.ddo.act{background:var(--ac2)}.ddo .ck{color:var(--ac);font-weight:800;visibility:hidden}.ddo[aria-selected=true] .ck{visibility:visible}
+.pdfmode button,.pdfmode .noprint{display:none!important}.pdfmode .feed{max-height:none!important;overflow:visible!important}
+
+/* ===== green theme + compact layout ===== */
+:root{--bgx:linear-gradient(165deg,#d6ecdd 0,#eaf4ed 280px,#f3f8f4 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgx:linear-gradient(165deg,#0a120c,#0f1511 320px)}}
+:root[data-theme="dark"]{--bgx:linear-gradient(165deg,#0a120c,#0f1511 320px)}
+body{background-image:var(--bgx);background-attachment:fixed;background-color:var(--bg);min-height:100vh}
+main{padding:8px 10px}
+h1{font-size:17px;margin:2px 0 8px}
+main>h1,.hdr{background:linear-gradient(135deg,#0e5a31,#1b7a43 55%,#35a566);color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px}
+.hdr{align-items:center}.hdr h1{margin:0;color:#fff;font-size:17px}
+.hdr button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);padding:6px 11px;font-size:13px}
+h2{font-size:11.5px;margin:0 0 5px;color:var(--ac)}
+.card{padding:9px 11px;margin-bottom:8px;border-radius:12px;box-shadow:0 1px 3px rgba(15,80,45,.10)}
+label{font-size:12.5px;margin:7px 0 3px}
+input,textarea,select{padding:8px 10px}
+button{padding:9px 0}
+.pri{margin-top:9px;padding:11px}
+.small{padding:7px 0;font-size:13.5px}
+.big{font-size:34px}.sub{font-size:13px;margin-top:3px}
+.grid,.grid5{gap:6px}
+table{font-size:13px}td{padding:3px 0}
+.feed{max-height:130px;font-size:13px}.feed div{padding:3px 0}
+.banner{padding:8px;margin-bottom:8px}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}
+.score{background:linear-gradient(135deg,#0f5f35,#1b7a43 60%,#2f9a5e);color:#fff;border-color:transparent}
+.score .big,.score b{color:#fff}.score .mu,.score .sub{color:rgba(255,255,255,.86)}.score .tag{background:rgba(255,255,255,.2);color:#fff}
+.fcn{font-size:26px}.fcb{padding:6px 2px}.fcb b{font-size:17px}
+@media(min-width:1000px){
+ main:has(#go){max-width:1200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;align-items:start}
+ main:has(#go)>h1,main:has(#go)>*:nth-child(n+5){grid-column:1/-1}
+}
+@media(min-width:1100px){
+ body:not(.pdfmode):has(main>.lay){overflow:hidden}
+ body:not(.pdfmode) main:has(>.lay){max-width:1800px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px 16px}
+ body:not(.pdfmode) main:has(>.lay)>.hdr,body:not(.pdfmode) main:has(>.lay)>.banner{flex:none}
+ body:not(.pdfmode) .lay{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:10px;flex:1;min-height:0}
+ body:not(.pdfmode) .cl{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:1px 3px 1px 1px}
+ body:not(.pdfmode) .c2{display:flex;flex-direction:column}
+ body:not(.pdfmode) .c2>*{flex:none}
+ body:not(.pdfmode) .c2>.feedcard{flex:1 1 auto;min-height:150px;display:flex;flex-direction:column}
+ body:not(.pdfmode) .feedcard .feed{flex:1;max-height:none;min-height:0}
+ body:not(.pdfmode) .c1 .big{font-size:46px}
+ body:not(.pdfmode) .c1 [data-r]{padding:15px 0;font-size:20px}
+ body:not(.pdfmode) .c1 [data-ev],body:not(.pdfmode) .c1 #wk,body:not(.pdfmode) .c1 #undo{padding:12px 0}
+}
+
+/* ===== extra compact pass ===== */
+main{padding:6px 8px}
+main>h1,.hdr{padding:6px 10px;margin:0 0 6px;font-size:15px}.hdr h1{font-size:15px}
+.card{padding:7px 9px;margin-bottom:6px}
+label{font-size:12px;margin:6px 0 2px}
+input,textarea,select{padding:6px 8px;font-size:15px}
+button{padding:7px 0}.pri{margin-top:7px;padding:9px}.small{padding:6px 0;font-size:13px}
+.big{font-size:30px}.sub{font-size:12.5px;margin-top:2px}
+h2{margin:0 0 3px}table{font-size:12.5px}td{padding:2px 0}
+.grid,.grid5,.acts{gap:5px}.acts{margin-top:5px}
+.feed{max-height:100px}.banner{padding:6px;margin-bottom:6px}
+.fc{gap:4px;margin-top:5px}.fcb{padding:4px 2px}.fcb b{font-size:15px}.fcn{font-size:22px}
+.rr{margin:3px 0!important;flex-wrap:wrap;align-items:center}.rr select{width:108px!important;padding:4px 6px;font-size:13px}.rr select+select{width:88px!important}
+.tmr{padding:4px 0;font-size:13px}.parbox{padding:6px 10px}.parn{font-size:24px}
+@media(min-width:1000px){
+ body:has(#go),body:has(#tback){overflow:hidden}
+ main:has(#go){max-width:1500px;height:100vh;height:100dvh;grid-template-columns:1fr 1.2fr 1.2fr .9fr;grid-template-rows:auto minmax(0,1fr);padding:8px 12px;gap:8px 10px}
+ main:has(#go)>h1{grid-column:1/-1}
+ main:has(#go)>*:nth-child(n+5){grid-column:auto}
+ main:has(#go)>:not(h1){overflow-y:auto;min-height:0;margin-bottom:0}
+ main:has(#tback){max-width:1400px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 12px}
+ main:has(#tback)>h1,#tback{flex:none}#tback{margin-top:6px}
+ .tl{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;flex:1;min-height:0}
+ .tc{overflow-y:auto;min-height:0;scrollbar-width:thin}
+}
+@media(min-width:1100px){
+ body:not(.pdfmode) main:has(>.lay){padding:6px 12px}
+ body:not(.pdfmode) .c1 .big{font-size:36px!important}
+ body:not(.pdfmode) .c1 [data-r]{padding:9px 0!important;font-size:17px!important}
+ body:not(.pdfmode) .c1 [data-ev],body:not(.pdfmode) .c1 #wk,body:not(.pdfmode) .c1 #undo{padding:7px 0!important}
+}
+@media(min-width:1100px) and (max-height:820px){
+ .c1 .card,.c2 .card,.c3 .card,.c4 .card{padding:6px 9px;margin-bottom:5px}
+ body:not(.pdfmode) .c1 [data-r]{padding:6px 0!important;font-size:16px!important}
+ body:not(.pdfmode) .c1 .big{font-size:30px!important}
+ .c1 .sub{margin-top:1px}
+}
+
+/* ===== popups (mobile) ===== */
+.mod{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center}
+.mod.open{display:flex}
+.mbox{background:var(--card);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;border-radius:16px 16px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mh button{width:36px;padding:5px 0}
+#rmb{overflow-y:auto;min-height:0;flex:1}
+#rmb #rw0:empty::before,#rmb #rw1:empty::before{content:"Add players in the box first.";color:var(--mu);font-size:13px}
+.vrb,.hbtn{width:100%;margin-top:6px}
+@media(min-width:1000px){.vrb{display:none}.mod{align-items:center}.mbox{border-radius:16px}}
+@media(max-width:999px){#rw0,#rw1{display:none}#rmb #rw0,#rmb #rw1{display:block}}
+.histcard{display:none}#rmb .histcard{display:block;margin:0}
+/* ===== partnerships, win% methodology, match summary ===== */
+.ptb td,.ptb th{vertical-align:top}.ptb td:nth-child(2),.ptb th:nth-child(2){text-align:left;padding-right:4px}.ptc{font-size:11px;line-height:1.25}
+details.pdd>summary,details.wpm>summary{cursor:pointer;font-weight:600}
+.ptb{margin-top:4px}
+.sm .hdr{margin-bottom:6px}.sm .card{padding:6px 8px;margin-bottom:6px}
+.sm table{font-size:11.5px}.sm td{padding:2px 0}.sm td:first-child{padding-right:4px}.sm .hw{font-size:10.5px}
+.sm h3{font-size:11.5px;margin:8px 0 3px;color:var(--ac)}.sm h3:first-child{margin-top:0}
+.sm .sub{font-size:11.5px}
+.smh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}.smh b{font-size:14px}
+.smt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-bottom:6px}
+.smt button{padding:6px 2px;font-size:12px}.smt button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.smi{display:none}.smi.on{display:block}
+.smf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+@media(min-width:1000px){
+ main:has(>.sm){max-width:1500px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 12px}
+ body:has(.sm){overflow:hidden}
+ .sm{display:flex;flex-direction:column;flex:1;min-height:0}
+ .smt{display:none}
+ .smg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;flex:1;min-height:0}
+ .smi{display:block;overflow-y:auto;min-height:0;margin-bottom:0;scrollbar-width:thin}
+ .smcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+ .sm .banner{padding:5px;margin-bottom:6px}
+}
+</style></head><body><main id="app"></main>
+<script>
+const MS=[];for(let i=50;i<=500;i+=50)MS.push(i);
+const TL={seam:'Seam',off:'Off spin',leg:'Leg spin'};
+const PITCH=[
+{id:'',ic:'🏟️',n:'Not specified',d:'Skip it, scoring works the same'},
+{id:'balanced',ic:'⚖️',n:'Balanced',d:'Even contest between bat and ball'},
+{id:'flat',ic:'🛣️',n:'Flat / batting track',d:'True bounce, big scores likely'},
+{id:'green',ic:'🌿',n:'Green top',d:'Grass cover, seam and swing early'},
+{id:'dusty',ic:'🏜️',n:'Dry & dusty',d:'Turn and grip, spinners in the game'},
+{id:'slow',ic:'🐢',n:'Slow & low',d:'Hard to time, strokeplay is tough'},
+{id:'bouncy',ic:'🚀',n:'Hard & bouncy',d:'Pace and carry, short balls bite'},
+{id:'cracked',ic:'🧱',n:'Cracked / worn',d:'Uneven bounce, gets harder to bat'},
+{id:'damp',ic:'💧',n:'Damp / wet',d:'Moist surface, seam movement, low scores'}];
+let pitchSel='',tmHook=null;
+const pitchOf=id=>PITCH.find(x=>x.id===id)||PITCH[0];
+const pitchName=id=>pitchOf(id).n;
+// Calibrated only on Indian grounds, strictly 2022-26 (T20: venue-by-year averages + T20 WC 2026; ODI: 2023 WC + 2022/2025/2026 series in India)
+const PF20={'':1,balanced:1,flat:1.15,green:.87,dusty:.82,slow:.78,bouncy:1.07,cracked:.84,damp:.75};
+const PF50={'':1,balanced:1,flat:1.19,green:.86,dusty:.83,slow:.78,bouncy:1.07,cracked:.82,damp:.76};
+const pf=(o,id)=>{const t=Math.min(1,Math.max(0,(o-20)/30)),a=PF20[id]||1,b=PF50[id]||1;return a+(b-a)*t};
+const RPO=[[1,14],[5,12.6],[10,9.9],[20,8.5],[30,7.2],[40,6.4],[50,5.8],[100,5.4]];
+function baseRpo(o){if(o<=RPO[0][0])return RPO[0][1];for(let i=1;i<RPO.length;i++){if(o<=RPO[i][0]){const[a,b]=RPO[i-1],[c,d]=RPO[i];return b+(d-b)*(o-a)/(c-a)}}return RPO[RPO.length-1][1]}
+// DLS Standard Edition resource % table (ICC, over-by-over). DLT[overs left 0..50][wickets lost 0..9]; linear between whole overs.
+const DLT=[[0,0,0,0,0,0,0,0,0,0]].concat(`100.0 93.4 85.1 74.9 62.7 49.0 34.9 22.0 11.9 4.7|99.1 92.6 84.5 74.4 62.5 48.9 34.9 22.0 11.9 4.7|98.1 91.7 83.8 74.0 62.2 48.8 34.9 22.0 11.9 4.7|97.1 90.9 83.2 73.5 61.9 48.6 34.9 22.0 11.9 4.7|96.1 90.0 82.5 73.0 61.6 48.5 34.8 22.0 11.9 4.7|95.0 89.1 81.8 72.5 61.3 48.4 34.8 22.0 11.9 4.7|93.9 88.2 81.0 72.0 61.0 48.3 34.8 22.0 11.9 4.7|92.8 87.3 80.3 71.4 60.7 48.1 34.7 22.0 11.9 4.7|91.7 86.3 79.5 70.9 60.3 47.9 34.7 22.0 11.9 4.7|90.5 85.3 78.7 70.3 59.9 47.8 34.6 22.0 11.9 4.7|89.3 84.2 77.8 69.6 59.5 47.6 34.6 22.0 11.9 4.7|88.0 83.1 76.9 69.0 59.1 47.4 34.5 22.0 11.9 4.7|86.7 82.0 76.0 68.3 58.7 47.1 34.5 21.9 11.9 4.7|85.4 80.9 75.0 67.6 58.2 46.9 34.4 21.9 11.9 4.7|84.1 79.7 74.1 66.8 57.7 46.6 34.3 21.9 11.9 4.7|82.7 78.5 73.0 66.0 57.2 46.4 34.2 21.9 11.9 4.7|81.3 77.2 72.0 65.2 56.6 46.1 34.1 21.9 11.9 4.7|79.8 75.9 70.9 64.4 56.0 45.8 34.0 21.9 11.9 4.7|78.3 74.6 69.7 63.5 55.4 45.4 33.9 21.9 11.9 4.7|76.7 73.2 68.6 62.5 54.8 45.1 33.7 21.9 11.9 4.7|75.1 71.8 67.3 61.6 54.1 44.7 33.6 21.8 11.9 4.7|73.5 70.3 66.1 60.5 53.4 44.2 33.4 21.8 11.9 4.7|71.8 68.8 64.8 59.5 52.6 43.8 33.2 21.8 11.9 4.7|70.1 67.2 63.4 58.4 51.8 43.3 33.0 21.7 11.9 4.7|68.3 65.6 62.0 57.2 50.9 42.8 32.8 21.7 11.9 4.7|66.5 63.9 60.5 56.0 50.0 42.2 32.6 21.6 11.9 4.7|64.6 62.2 59.0 54.7 49.0 41.6 32.3 21.6 11.9 4.7|62.7 60.4 57.4 53.4 48.0 40.9 32.0 21.5 11.9 4.7|60.7 58.6 55.8 52.0 47.0 40.2 31.6 21.4 11.9 4.7|58.7 56.7 54.1 50.6 45.8 39.4 31.2 21.3 11.9 4.7|56.6 54.8 52.4 49.1 44.6 38.6 30.8 21.2 11.9 4.7|54.4 52.8 50.5 47.5 43.4 37.7 30.3 21.1 11.9 4.7|52.2 50.7 48.6 45.9 42.0 36.8 29.8 20.9 11.9 4.7|49.9 48.5 46.7 44.1 40.6 35.8 29.2 20.7 11.9 4.7|47.6 46.3 44.7 42.3 39.1 34.7 28.5 20.5 11.8 4.7|45.2 44.1 42.6 40.5 37.6 33.5 27.8 20.2 11.8 4.7|42.7 41.7 40.4 38.5 35.9 32.2 27.0 19.9 11.8 4.7|40.2 39.3 38.1 36.5 34.2 30.8 26.1 19.5 11.7 4.7|37.6 36.8 35.8 34.3 32.3 29.4 25.1 19.0 11.6 4.7|34.9 34.2 33.4 32.1 30.4 27.8 24.0 18.5 11.5 4.7|32.1 31.6 30.8 29.8 28.3 26.1 22.8 17.9 11.4 4.7|29.3 28.9 28.2 27.4 26.1 24.2 21.4 17.1 11.2 4.7|26.4 26.0 25.5 24.8 23.8 22.3 19.9 16.2 10.9 4.7|23.4 23.1 22.7 22.2 21.4 20.1 18.2 15.2 10.5 4.7|20.3 20.1 19.8 19.4 18.8 17.8 16.4 13.9 10.1 4.6|17.2 17.0 16.8 16.5 16.1 15.4 14.3 12.5 9.4 4.6|13.9 13.8 13.7 13.5 13.2 12.7 12.0 10.7 8.4 4.5|10.6 10.5 10.4 10.3 10.2 9.9 9.5 8.7 7.2 4.2|7.2 7.1 7.1 7.0 7.0 6.8 6.6 6.2 5.5 3.7|3.6 3.6 3.6 3.6 3.6 3.5 3.5 3.4 3.2 2.5`.split('|').reverse().map(r=>r.split(' ').map(Number)));
+function dlR(u,w){w=Math.min(10,Math.round(w));if(w<=0||u<=0)return 0;const l=10-w,x=Math.min(50,u),i=Math.floor(x),a=DLT[i][l],b=DLT[Math.min(50,i+1)][l];return a+(b-a)*(x-i)}
+// Par scaling for a wicket limit: resources with w wickets in hand vs 10 wickets, for the same overs (10 wickets = 1, par unchanged)
+const dlF=(o,w)=>{const k=Math.min(1,50/o);return dlR(o*k,w)/dlR(o*k,10)};
+function parScore(o,id,w=10){const r=baseRpo(o)*pf(o,id)*dlF(o,w),p=Math.round(r*o);return{par:p,rpo:r,lo:Math.round(p*.93),hi:Math.round(p*1.07)}}
+function updatePar(){if(tmHook){tmHook();if($('dres'))dtCalc()}const el=$('par');if(!el)return;if(window.PRE){el.innerHTML='';if($('bs')&&$('bs').value)dlsUpd();return}const o=parseInt($('ov').value),w=parseInt($('wkt').value)||10;if(!(o>0)){el.innerHTML='';return}
+ const q=parScore(o,pitchSel,w),pn=pitchSel?pitchName(pitchSel).toLowerCase():'balanced (assumed)';
+ el.innerHTML=`<label>Par score (estimated)</label><div class="parbox" role="status"><div><span class="parn">${q.par}</span> <span class="mu">runs</span></div><div class="sub">Likely range ${q.lo}–${q.hi} · ${q.rpo.toFixed(2)} runs/over over ${o} over${o===1?'':'s'} · ${pn} pitch${w<10?` · ${w} wickets, DLS-scaled`:''} · based on Indian grounds, 2022–26 only</div></div>`}
+
+// FORECAST START
+// Predicted: par (pitch/overs/wickets) x remaining DLS resources (overs + wickets in hand), scaled by form so far
+function fcCalc(U0,wm,wk,score,e,pitch){const k=Math.min(1,50/U0),U=U0*k,u=Math.max(0,U-e*k);
+ const wh=Math.max(0,wm-wk),par=parScore(U0,pitch||'',wm).par,z0=dlR(U,wm),rem=z0?dlR(u,wh)/z0:0,sh=z0?.5*(1-dlR(u,wm)/z0)+.5*(U-u)/U:0,exp=par*(pitch==='green'&&z0?.5*sh+.5*pwC((U-u)/U,'green'):sh);
+ let ff=1,conf=0;if(e>0&&exp>0){conf=e/(e+.8*U0);ff=Math.min(1.4,Math.max(.6,1+conf*(score/exp-1)))}
+ return{pred:Math.max(score,Math.round(score+par*rem*ff)),par,wh,wm,u:Math.max(0,U0-e),rem,exp,ff,conf}}
+function fcast(){return fcCalc(S.maxOvers,wmOf(S),S.wk,S.score,ballsBowled()/6,S.pitch)}
+// Projected: current rate only; rates = current, next integer, then +2, +2 (e.g. 6.41, 7, 9, 11)
+const projRates=c=>{const n=Math.floor(c)+1;return[c,n,n+2,n+4]};
+function fcHTML(){if(S.innings!==1||S.so||S.done)return'';
+ const f=fcast(),bb=ballsBowled(),c=crr();
+ const pj=bb>0?`<h2 style="margin-top:14px">Projected score</h2><div class="fc">${projRates(c).map((r,i)=>`<div class="fcb"><b>${Math.round(S.score+r*f.u)}</b><small>${i?r:r.toFixed(2)} rpo</small></div>`).join('')}</div>`:'';
+ const e=bb/6,rate=e>0?S.score/e:0,ahead=f.exp>0?(S.score/f.exp-1)*100:null,rw=(l,v)=>`<div class="tmr"><span class="mu">${l}</span><b>${v}</b></div>`;
+ const how=`<details id="fcd"${fcOpen?' open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">How it works</summary>${rw('Current run rate',rate.toFixed(2))}${rw('Expected score by now (par pace)',f.exp>0?Math.round(f.exp):'—')}${rw('Compared with par pace',ahead==null?'—':(ahead>=0?'+':'')+ahead.toFixed(0)+'%')}${rw('Weight given to run rate',Math.round(f.conf*100)+'%')}${rw('Pace multiplier on remaining runs','×'+f.ff.toFixed(2))}${rw('Innings resources left (DLS)',(f.rem*100).toFixed(0)+'%')}${rw('Runs still expected',f.pred-S.score)}</details>`;
+ return `<div class="card noprint"><h2>📈 Predicted score</h2><div class="fcp"><span class="fcn">${f.pred}</span><span class="sub" style="margin:0;text-align:right">Par ${f.par} · ${f.wh} of ${f.wm} wkts in hand</span></div>${pj}${how}</div>`}
+let fcOpen=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='fcd')fcOpen=e.target.open},true);
+function chaseHTML(){if(S.innings!==2||S.done)return'';
+ const rn=Math.max(0,S.target-S.score),bl=Math.max(0,S.maxOvers*6-ballsBowled());
+ return `<div class="card noprint"><div class="fcp"><span class="fcn">Need ${rn} off ${bl}</span></div></div>`}
+// FORECAST END
+
+// PWR START
+// Pitch & Wicket Resource method (PWR): separate from DLS. Resources = expected runs on THIS pitch, no fixed table, no G50.
+// Wicket cost per pitch (1 = balanced; higher = each wicket hurts more)
+const PWS={'':1,balanced:1,flat:.6,bouncy:.85,green:1.5,dusty:1.35,slow:1.25,cracked:1.6,damp:1.9};
+// Share of the innings' runs scored by 0,20,40,60,80,100% of the overs, per pitch (each pitch has its own scoring curve)
+const PWC={'':[0,.195,.385,.55,.75,1],balanced:[0,.195,.385,.55,.75,1],flat:[0,.18,.38,.54,.74,1],bouncy:[0,.19,.38,.545,.745,1],green:[0,.12,.28,.48,.73,1],slow:[0,.19,.38,.52,.735,1],dusty:[0,.20,.36,.48,.72,1],cracked:[0,.22,.41,.57,.75,1],damp:[0,.09,.20,.38,.65,1]};
+function pwC(f,p){const c=PWC[p||'']||PWC[''],x=Math.min(1,Math.max(0,f))*5,i=Math.min(4,Math.floor(x));return c[i]+(c[i+1]-c[i])*(x-i)}
+// share of runs kept after wl of wm wickets are lost, u overs left (S-curve; wickets matter less in the last overs; pitch changes the cost)
+function pwR(u,wl,wm,p){const x=Math.min(1,Math.max(0,wl/wm));if(x>=1)return 0;const S=x*x*(3-2*x),k=1+1.6*(1-Math.min(1,u/50));return 1-Math.pow(Math.pow(S,k),1/(PWS[p||'']||1))}
+// expected runs still to come: u overs left of a U-over innings, wl wickets lost
+const pwV=(u,wl,wm,p,U)=>{U=U||u;if(!(u>0)||wl>=wm)return 0;return parScore(U,p||'',wm).rpo*U*(1-pwC(1-Math.min(1,u/U),p))*pwR(u,wl,wm,p)};
+function pwTarget(s1,E1,E2,add){if(!(E1>0))return{v:s1+add,q:1,br:'same'};const q=s1/E1;
+ if(E2<=E1)return{v:Math.floor(s1*E2/E1)+add,q,br:'scale'};
+ const c=Math.min(1.4,Math.max(.6,q));return{v:s1+Math.floor((E2-E1)*(.5+.5*c))+add,q,br:'extra',c}}
+let pwOpen=false;
+function pwView(h,W,sub,s1,E1,E2,xr,dls,logs){const P=pitchSel,pn=P?pitchName(P):'Balanced (assumed)',sn=PWS[P]||1,rr=(l,v)=>`<div class="tmr"><span class="mu">${l}</span><b>${v}</b></div>`;
+ const how=W.br==='scale'?`${s1} × ${E2.toFixed(1)} ÷ ${E1.toFixed(1)} (Team 2 has less to use, so Team 1's score is scaled down)`:W.br==='extra'?`${s1} + (${E2.toFixed(1)} − ${E1.toFixed(1)}) × ${(.5+.5*W.c).toFixed(2)} (Team 2 has more to use, extra runs valued half at Team 1's pace, half at pitch par)`:`${s1} (equal expected runs)`;
+ return `<h2>${h}</h2><div class="parbox"><span class="parn">${W.v}</span> <span class="mu">${sub}</span></div><div style="margin-top:8px">${rr('Pitch',pn)}${rr('Team 1 expected runs',E1.toFixed(1))}${xr.map(x=>rr(x[0],x[1])).join('')}${rr('Team 1 score vs expected','×'+W.q.toFixed(2))}
+ <details id="pwd"${pwOpen?' open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">How it works</summary>
+ ${rr('Wicket cost on this pitch','×'+sn.toFixed(2)+' (balanced = 1)')}${rr('Working',how)}
+ <div class="sub" style="margin-top:6px"><b>Pitch-aware method (PWR)</b><br>1. <b>Expected runs</b> = what an average team would score on this pitch. Every pitch has its own scoring curve: flat is fast and steady, green starts slow then picks up, slow stays low, dusty dips in the middle, damp starts erratic.<br>2. Lost wickets cut expected runs. Bowler-friendly pitches (damp, cracked, green) make each wicket cost more; flat costs less.<br>3. Rain removes the expected runs that are lost.<br>4. <b>Used</b> = expected runs for the overs and wickets already gone. <b>Left</b> = expected runs still possible with overs and wickets remaining. Used + left = available.<br>5. Team 1's score ÷ its expected runs = its pace. Team 2's par = its used runs × that pace.</div>
+${logs}</details>
+ <div class="sub" style="margin-top:6px"><b>Vs DLS</b><br>DLS uses one fixed table for every pitch, so only overs and wickets matter. PWR also uses the pitch curve and wicket cost, and has no fixed G50 constant.</div>
+ <div class="tmr"><span class="mu">DLS result</span><b>${dls}</b></div></div>`}
+// PWR END
+// TEST MODE START
+const ovP=v=>{const m=/^(\d+)(?:\.(\d))?$/.exec(String(v).trim());return!m||(m[2]&&+m[2]>5)?null:+m[1]+(m[2]?+m[2]/6:0)};
+function dtHTML(){const blk=(k,t)=>`<div id="dset${k}"><label>${t} interrupted?</label><select id="dyn${k}"><option value="0">No</option><option value="1">Yes</option></select><div id="dint${k}" style="display:none"><label>Number of interruptions (1 to 5)</label><input id="dnum${k}" type="number" min="1" max="5" value="1"><div id="dib${k}"></div></div></div>`;
+return `<div class="card" id="dtc"><h2>🌧️ DLS tester</h2><label>Innings</label><select id="dinn"><option value="1">1st innings (get the target)</option><option value="2">2nd innings (get the par score)</option></select>
+<div class="g3"><div><label>1st innings overs initially</label><input id="dn" type="number" min="1" value="20"></div><div><label>Total wickets</label><select id="dwk">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select></div><div><label>1st innings score</label><input id="ds1" type="number" min="0" value="150"></div></div>
+${blk('',"1st innings")}
+<div id="dn2box"><label id="dn2l"></label><input id="dn2" type="number" min="1"></div>
+<div id="dset2box" style="display:none">${blk('2',"2nd innings")}<div class="g3" style="margin-top:8px"><div><label>Overs bowled now</label><input id="dco" inputmode="decimal" value="10"></div><div><label>Wickets lost now</label><input id="dcw" type="number" min="0" value="2"></div></div></div>
+<div id="dres" style="margin-top:10px"></div></div>`}
+function dtRows(k){const n=Math.min(5,Math.max(1,parseInt($('dnum'+k).value)||1)),C='#dib'+k+' .irow',old=[...document.querySelectorAll(C)].map(r=>({b:r.querySelector('.ib').checked,o:r.querySelector('.io').value,w:r.querySelector('.iw').value,s:r.querySelector('.is').value,r:r.querySelector('.ir').value}));
+ $('dib'+k).innerHTML=Array.from({length:n},(_,i)=>{const v=old[i]||{b:false,o:'',w:'0',s:'',r:''};return `<div class="irow" style="border-top:1px solid var(--bd);margin-top:8px;padding-top:6px"><b>Interruption ${i+1}</b><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="ib" style="width:20px;height:20px;padding:0"${v.b?' checked':''}> Before the innings started</label><div class="g3"><div><label>Overs bowled</label><input class="io" inputmode="decimal" placeholder="10.3" value="${v.o}"></div><div><label>Wickets lost</label><input class="iw" type="number" min="0" value="${v.w}"></div><div><label>Score then</label><input class="is" type="number" min="0" value="${v.s}"></div></div><label>Decided total overs after it</label><input class="ir" type="number" min="1" value="${v.r}"></div>`}).join('');
+ document.querySelectorAll(C).forEach(r=>{const f=()=>{const c=r.querySelector('.ib').checked;['.io','.iw','.is'].forEach(q=>r.querySelector(q).disabled=c)};r.querySelector('.ib').onchange=f;f()})}
+function dtLost(k,N,wm,lab){let tot=N,lost=0,pl=0;const log=[],P=pitchSel;if($('dyn'+k).value!=='1')return{tot,lost,log,pl};
+ const rs=[...document.querySelectorAll('#dib'+k+' .irow')];
+ for(let i=0;i<rs.length;i++){const q=c=>rs[i].querySelector(c),id=lab+' interruption '+(i+1),pre=q('.ib').checked;let bb=0,wl=0;
+  if(pre&&i>0)return{err:id+': only the first interruption can be before the innings.'};
+  if(!pre){bb=ovP(q('.io').value);if(bb===null)return{err:id+': enter overs bowled like 10 or 10.3.'};wl=parseInt(q('.iw').value)||0;
+   if(bb>tot)return{err:id+": overs bowled can't be more than "+tot+"."};if(wl>wm)return{err:id+": wickets lost can't be more than total wickets."}}
+  const nn=parseFloat(q('.ir').value);if(!(nn>0&&nn>=bb))return{err:id+': enter the decided total overs (at least the overs bowled; equal if the innings ended at that point).'};
+  const l=dlT(tot-bb,wl,wm)-dlT(nn-bb,wl,wm);lost+=l;const pw=pwV(tot-bb,wl,wm,P,tot)-pwV(nn-bb,wl,wm,P,nn);pl+=pw;
+  log.push(`${id}: ${pre?'before start':q('.io').value.trim()+' ov, '+(q('.is').value||'?')+'/'+wl}`+` · ${tot}→${nn} ov · lost ${dlFmt(l)}% (DLS) · ${pw.toFixed(1)} runs (pitch-aware)`);tot=nn}
+ return{tot,lost,log,pl}}
+function dtCalc(){const el=$('dres');if(!el)return;const er=m=>{el.innerHTML=`<div style="color:var(--rd);font-weight:600">⚠️ ${m}</div>`};
+ const P=pitchSel,f1=$('dinn').value==='1',N=parseInt($('dn').value),wm=parseInt($('dwk').value)||10;
+ if(!(N>0))return er('Enter valid total overs.');
+ const A=dtLost('',N,wm,'1st innings');if(A.err)return er(A.err);
+ const s1=parseInt($('ds1').value);if(!(s1>=0))return er('Enter the 1st innings score.');
+ const R1=dlT(N,0,wm)-A.lost,rows=A.log.map(x=>`<div class="tmr"><span class="mu">${x}</span></div>`).join('');
+ const n2=$('dn2').value?parseFloat($('dn2').value):A.tot;if(!(n2>0))return er('Enter valid overs for the 2nd innings.');
+ if(f1){const R2=dlT(n2,0,wm),T=dlTarget(s1,R1,R2,1,wm),E1=pwV(N,0,wm,P,N)-A.pl,E2=pwV(n2,0,wm,P,n2),W=pwTarget(s1,E1,E2,1);
+  el.innerHTML=pwView(`Pitch-aware target (2nd innings, ${n2} ov)`,W,'runs to win',s1,E1,E2,[['Team 2 expected runs',E2.toFixed(1)]],`DLS target ${T} (R1 ${dlFmt(R1)}% · R2 ${dlFmt(R2)}%${R2>R1?' · G50 '+G50(wm):''})`,rows);return}
+ const B=dtLost('2',n2,wm,'2nd innings');if(B.err)return er(B.err);const tot=B.tot;
+ const co=ovP($('dco').value),cw=parseInt($('dcw').value)||0;
+ if(co===null)return er('Enter overs bowled now like 10 or 10.3.');if(co>tot)return er("Overs bowled now can't be more than "+tot+".");if(cw>wm)return er("Wickets lost can't be more than total wickets.");
+ const R2=dlT(n2,0,wm)-B.lost,rem=dlT(tot-co,cw,wm),par=dlTarget(s1,R1,R2-rem,0,wm),T=dlTarget(s1,R1,R2,1,wm),rows2=B.log.map(x=>`<div class="tmr"><span class="mu">${x}</span></div>`).join('');
+ const E1=pwV(N,0,wm,P,N)-A.pl,E2=pwV(n2,0,wm,P,n2)-B.pl,rp=pwV(tot-co,cw,wm,P,tot),W=pwTarget(s1,E1,E2-rp,0),WT=pwTarget(s1,E1,E2,1);
+ el.innerHTML=pwView(`Pitch-aware par score (${co.toFixed(1).replace(/\.0$/,'')} ov, ${cw} wkts)`,W,`runs par · revised target ${WT.v} in ${tot} ov`,s1,E1,E2-rp,[['Team 2 expected runs available',E2.toFixed(1)],['Expected runs still left now',rp.toFixed(1)],['Team 2 expected runs used so far',(E2-rp).toFixed(1)]],`DLS par ${par} · DLS target ${T} (R1 ${dlFmt(R1)}% · R2 ${dlFmt(R2)}% · left ${dlFmt(rem)}%)`,rows+rows2)}
+function dtWire(){$('dres').addEventListener('toggle',e=>{if(e.target.id==='pwd')pwOpen=e.target.open},true);const vis=()=>{const f=$('dinn').value==='1';$('dset2box').style.display=f?'none':'block';$('dn2l').textContent=f?'Overs for the 2nd innings (blank = same as 1st innings final overs)':'Overs at the start of the 2nd innings (blank = same as 1st innings final overs)';
+  ['','2'].forEach(k=>$('dint'+k).style.display=$('dyn'+k).value==='1'?'block':'none')};
+ dtRows('');dtRows('2');$('dtc').oninput=dtCalc;
+ ['','2'].forEach(k=>{$('dnum'+k).oninput=()=>dtRows(k);$('dyn'+k).onchange=()=>{vis();dtCalc()}});
+ $('dinn').onchange=()=>{vis();dtCalc()};vis();dtCalc()}
+function tmEval(U,wm,runs,ovs,wl,pitch){
+ if(!(U>0))return{err:'Enter valid total overs.'};
+ const m=/^(\d+)(?:\.(\d))?$/.exec(String(ovs).trim());if(!m)return{err:'Enter overs finished like 10 or 10.3 (overs.balls).'};
+ const b=m[2]?+m[2]:0;if(b>5)return{err:'Balls in an over can only be 0 to 5 (for example 10.5).'};
+ const e=+m[1]+b/6;if(e>U)return{err:"Overs finished can't be more than total overs."};
+ if(!(runs>=0))return{err:'Enter the runs scored.'};
+ if(!(wl>=0))return{err:'Enter wickets lost.'};
+ if(wl>wm)return{err:"Wickets lost can't be more than total wickets."};
+ if(e===0&&runs>0)return{err:'Runs need at least one ball bowled.'};
+ return{f:fcCalc(U,wm,wl,runs,e,pitch),e,runs,wl,over:wl>=wm||e>=U}}
+function tmCalc(){const el=$('tres');if(!el)return;
+ const r=tmEval(parseInt($('ov').value),parseInt($('wkt').value)||10,parseInt($('tr').value),$('to').value,parseInt($('tw').value),pitchSel);
+ if(r.err){el.innerHTML=`<div style="color:var(--rd);font-weight:600">⚠️ ${r.err}</div>`;return}
+ const f=r.f,rate=r.e>0?r.runs/r.e:0,ahead=f.exp>0?(r.runs/f.exp-1)*100:null;
+ el.innerHTML=`<h2>📈 Predicted score</h2><div class="fcp"><span class="fcn">${f.pred}</span><span class="sub" style="margin:0;text-align:right">Par ${f.par} · ${f.wh} of ${f.wm} wkts in hand</span></div>${r.over?'<div class="sub">Innings is over, so this is the final score.</div>':''}
+ <div style="margin-top:10px"><div class="tmr"><span class="mu">Current run rate</span><b>${rate.toFixed(2)}</b></div>
+ <div class="tmr"><span class="mu">Expected score by now (par pace)</span><b>${f.exp>0?Math.round(f.exp):'—'}</b></div>
+ <div class="tmr"><span class="mu">Compared with par pace</span><b>${ahead==null?'—':(ahead>=0?'+':'')+ahead.toFixed(0)+'%'}</b></div>
+ <div class="tmr"><span class="mu">Weight given to run rate</span><b>${Math.round(f.conf*100)}%</b></div>
+ <div class="tmr"><span class="mu">Pace multiplier on remaining runs</span><b>×${f.ff.toFixed(2)}</b></div>
+ <div class="tmr"><span class="mu">Innings resources left (DLS)</span><b>${(f.rem*100).toFixed(0)}%</b></div>
+ <div class="tmr"><span class="mu">Runs still expected</span><b>${f.pred-r.runs}</b></div></div>`}
+function testMode(){
+ const keep=pitchSel,o0=parseInt(($('ov')||{}).value)||20,w0=parseInt(($('wkt')||{}).value)||10;
+ const stash=document.createDocumentFragment();while(app.firstChild)stash.appendChild(app.firstChild);
+ app.innerHTML=`<h1>🧪 Test mode</h1><div class="tl"><div class="tc"><div class="card"><h2>Match</h2><label>Total overs</label><input id="ov" type="number" min="1" value="${o0}"><label>Total wickets</label><select id="wkt">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<option value="${n}"${n===w0?' selected':''}>${n}${n===10?' (all out)':''}</option>`).join('')}</select>${pitchHTML()}</div>
+<div class="card"><h2>Sample score</h2><div class="g3"><div><label>Runs</label><input id="tr" type="number" min="0" inputmode="numeric" value="80"></div><div><label>Overs finished</label><input id="to" inputmode="decimal" value="10" placeholder="10.3"></div><div><label>Wickets lost</label><input id="tw" type="number" min="0" inputmode="numeric" value="2"></div></div><div class="sub">Overs in cricket notation: 10.3 means 10 overs and 3 balls.</div></div>
+</div><div class="tc"><div class="card" id="tres"></div></div><div class="tc">${dtHTML()}</div></div><button id="tback" style="width:100%">← Back to setup</button>`;
+ wirePitch();tmHook=tmCalc;['tr','to','tw'].forEach(i=>$(i).oninput=tmCalc);$('ov').oninput=updatePar;$('wkt').onchange=updatePar;
+ $('tback').onclick=()=>{tmHook=null;pitchSel=keep;app.innerHTML='';app.appendChild(stash);window.scrollTo(0,0)};
+ updatePar();dtWire();window.scrollTo(0,0)}
+// TEST MODE END
+const pitchLine=id=>id?`<div class="sub">${pitchOf(id).ic} Pitch: <b>${pitchOf(id).n}</b> · ${pitchOf(id).d}</div>`:'';
+const pitchLabel=id=>{const p=pitchOf(id);return `<span class="ddc"><span class="ddi">${p.ic}</span><span><b>${p.n}</b><small>${p.d}</small></span></span>`};
+function pitchHTML(){return `<label id="plab">Pitch condition</label><div class="dd" id="pdd"><button type="button" class="ddb" id="pbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="plab pbtn"><span id="pcur">${pitchLabel(pitchSel)}</span><span class="chev">▾</span></button><ul class="ddl" id="plist" role="listbox" aria-labelledby="plab">${PITCH.map(p=>`<li class="ddo" role="option" aria-selected="${p.id===pitchSel}" data-p="${p.id}"><span class="ddc"><span class="ddi">${p.ic}</span><span><b>${p.n}</b><small>${p.d}</small></span></span><span class="ck">✓</span></li>`).join('')}</ul></div><div id="par"></div>`}
+function wirePitch(){const dd=$('pdd');if(!dd)return;const btn=$('pbtn'),opts=[...dd.querySelectorAll('.ddo')];let act=0;
+ const mark=()=>{opts.forEach((el,i)=>el.classList.toggle('act',i===act));opts[act].scrollIntoView({block:'nearest'})};
+ const setOpen=o=>{dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){act=Math.max(0,PITCH.findIndex(p=>p.id===pitchSel));mark()}};
+ const pick=i=>{pitchSel=PITCH[i].id;$('pcur').innerHTML=pitchLabel(pitchSel);opts.forEach((el,k)=>el.setAttribute('aria-selected',k===i));setOpen(false);updatePar();btn.focus()};
+ btn.onclick=()=>setOpen(!dd.classList.contains('open'));
+ opts.forEach((el,i)=>{el.onclick=()=>pick(i);el.onmouseenter=()=>{act=i;mark()}});
+ btn.onkeydown=e=>{const o=dd.classList.contains('open');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!o)setOpen(true);else{act=(act+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;mark()}}
+  else if((e.key==='Enter'||e.key===' ')&&o){e.preventDefault();pick(act)}
+  else if(e.key==='Escape'&&o){e.preventDefault();setOpen(false)}}}
+document.addEventListener('click',e=>{const d=document.getElementById('pdd');if(d&&!d.contains(e.target)){d.classList.remove('open');const b=document.getElementById('pbtn');if(b)b.setAttribute('aria-expanded','false')}});
+let retP=false,S=null,H=[],mode='RUN',askW=false,roWho=null,roT=null,chgB=false,wExt=null,nbk='bat';
+var sumView=false,OPEN={};document.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;if(k)OPEN[k]=e.target.open},true);
+const $=id=>document.getElementById(id);
+const wktOpts=(g,sel)=>{const l=g?[10,9,8,7,6,5,4,3,2,1]:[10,9,8,7,6,5];if(!l.includes(sel))sel=10;return l.map(n=>`<option value="${n}"${n===sel?' selected':''}>${n}${n===10?' (all out)':''}</option>`).join('')};
+const nbOpt=n=>`<option value="${esc(n)}">${esc(n)}${S.batters[n]&&S.batters[n].rh?' (retired hurt)':''}</option>`;
+const cn=(n,T)=>{T=T||S;return esc(n)+(T&&(T.cap===n||T.ocap===n)?' (c)':'')};
+function availB(){const rk=n=>{const x=S.batters[n];return x.out?2:x.rh?1:0};
+ return S.order.filter(n=>n!==S.striker&&n!==S.non&&(S.gully||!S.batters[n].out)).map((n,i)=>[n,rk(n),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(a=>a[0])}
+const nCdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
+// per-over snapshot: predicted score + win probability (same maths as the live cards)
+// win% uncertainty: a little wider for formats shorter than 20 overs (fewer balls, more swing); 1 for 20+ overs
+const wpK=()=>1+Math.min(.4,Math.max(0,20-S.maxOvers)/20*.6);
+function wpSnap(){const bb=ballsBowled(),f=fcCalc(S.maxOvers,wmOf(S),S.wk,S.score,bb/6,S.pitch),sd=.17*f.par*wpK(),sr=sd*Math.sqrt(Math.max(.02,f.rem));let p,term=false;
+ if(S.innings===1)p=nCdf((f.pred-f.par)/Math.sqrt(sr*sr+sd*sd));
+ else if(S.score>=S.target){p=1;term=true}else if(f.wh<=0||bb>=S.maxOvers*6){p=0;term=true}else p=nCdf((f.pred+.5-S.target)/sr);
+ return{pr:f.pred,a:term?Math.round(p*100):Math.round(Math.min(99.99,Math.max(.01,p*100))*100)/100}}
+function ovTbl(T){const rows=T.ovs||[],i1=T.innings===1;
+ const tr=rows.map(r=>`<tr><td>${r.x}</td><td>${r.s}/${r.w}</td>${i1?`<td>${r.pr==null?'–':r.pr}</td>`:''}<td>${r.a==null?'–':Number(r.a).toFixed(2)+'%'}</td></tr>`).join('');
+ return `<table><tr><th>Over</th><th>Score</th>${i1?'<th>Predicted</th>':''}<th>Win %</th></tr>${tr||`<tr><td colspan="4" class="mu">No completed overs</td></tr>`}</table>${rows.some(r=>r.a==null)?'<div class="sub">Overs from before this update have no saved prediction.</div>':''}<div class="sub">Win % is for ${esc(T.team||'the batting side')}.${i1?' Predicted score is the forecast shown after that over.':''}</div>`}
+function ovPop(T){T=T||S;const i1=T.innings===1,d=document.createElement('div');d.className='mod open';
+ const other=!i1&&T.inn1&&(T.inn1.ovs||[]).length?`<h2 style="margin-top:14px">${esc(T.inn1.team||'Team 1')} · 1st innings</h2>${ovTbl(T.inn1)}`:'';
+ d.innerHTML=`<div class="mbox"><div class="row"><h2 style="margin:0">📊 Over by over · ${esc(T.team||'Batting')} (${i1?'1st':'2nd'} innings)</h2><button class="small" id="ovx">✕</button></div><div style="overflow:auto;margin-top:8px">${ovTbl(T)}${other}</div></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#ovx').onclick=()=>d.remove()}
+function wpHTML(){if(!S||S.so||S.done)return'';
+ const e=ballsBowled()/6,f=fcCalc(S.maxOvers,wmOf(S),S.wk,S.score,e,S.pitch),sd=.17*f.par*wpK(),sr=sd*Math.sqrt(Math.max(.02,f.rem));let p;
+ if(S.innings===1)p=nCdf((f.pred-f.par)/Math.sqrt(sr*sr+sd*sd));
+ else if(f.wh<=0||ballsBowled()>=S.maxOvers*6)p=0;else p=nCdf((f.pred+.5-S.target)/sr);
+ const a=Math.round(Math.min(99.99,Math.max(.01,p*100))*100)/100;
+ const i1=S.innings===1,rw=(l,v)=>`<div class="tmr"><span class="mu">${l}</span><b>${v}</b></div>`,k=wpK(),spread=Math.round(i1?Math.sqrt(sr*sr+sd*sd):sr);
+ const meth=`<details class="wpm" data-k="wpm"${OPEN.wpm?' open':''} style="margin-top:8px"><summary>How win % is worked out</summary>${rw('Predicted final score',f.pred)}${rw(i1?'Par score (pitch, overs, wickets)':'Target',i1?f.par:S.target)}${rw('Innings resources left',Math.round(f.rem*100)+'%')}${rw('Wickets in hand',f.wh+' of '+f.wm)}${rw('Uncertainty (± runs)',spread)}
+ <div class="sub" style="margin-top:6px">${i1?`1. <b>Predicted score</b> = score now + runs the remaining overs and wickets should add, adjusted for how fast you are scoring against par pace.<br>2. <b>Par</b> is the typical score for this pitch, these overs and these wickets.<br>3. <b>Win %</b> = the chance the predicted score beats par, on a bell curve. The curve is wide early and narrows as overs and wickets run out.`:`1. <b>Predicted score</b> = score now + runs the remaining overs and wickets should add, adjusted for how fast you are scoring against par pace.<br>2. <b>Win %</b> = the chance the predicted score reaches the target (half a run of margin), on a bell curve that narrows as the innings runs out.<br>3. It is 100% once the target is reached and 0% when overs or wickets run out.`}${k>1?`<br>Short formats (under 20 overs) swing more, so the curve is ×${k.toFixed(2)} wider.`:''}<br>The bowling side gets the rest.</div></details>`;
+ return `<div class="card noprint"><div class="row" style="font-size:13px"><span class="mu">🎯 Win prob</span><b>${esc(S.team||'Batting')} ${a.toFixed(2)}%</b><b>${esc(S.opp||'Bowling')} ${(100-a).toFixed(2)}%</b></div><div style="display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:6px;background:var(--rd)"><div style="width:${a}%;background:var(--ac)"></div></div>${meth}${(S.ovs||[]).length?'<button class="small" id="ovb" style="margin-top:8px">📊 Over-by-over list</button>':''}</div>`}
+const allOutFix=()=>S.order.forEach(n=>{const x=S.batters[n];if(x.rh){x.rh=false;x.how=''}});
+function doRetire(who,t,nbn){
+ const out=who==='non'?S.non:S.striker,surv=out===S.striker?S.non:S.striker,av=availB();
+ if(t==='hurt'&&!av.length){$('rte').textContent='No other batter is available, so retired hurt is not possible.';return}
+ H.push(JSON.stringify(S));const x=S.batters[out];
+ if(t==='hurt'){ptnRec(S.wk+1,'rh',out);S.pr=0;S.pb=0;S.pm=[];x.rh=true;x.how='retired hurt';say(`🚑 ${out} retired hurt on ${x.runs} (${x.balls})`)}
+ else{x.out=true;x.how='retired out';S.wk++;S.wt=S.wt||{};S.wt['Retired out']=(S.wt['Retired out']||0)+1;S.fow.push(`${S.wk}-${S.score}  ${out} retired out (${ovTxt()} ov)`);say(`🚪 ${out} retired out on ${x.runs} (${x.balls}). Partnership: ${S.pr} runs in ${S.pb} balls`);ptnRec(S.wk,'w',out);S.pr=0;S.pb=0;S.pm=[]}
+ if(av.length){const nb=av.includes(nbn)?nbn:av[0],y=S.batters[nb];y.out=false;y.rh=false;if(out===S.striker)S.striker=nb;else S.non=nb}
+ else if(out===S.striker)S.striker=surv;
+ ptnBase();
+ if(S.wk>=wmOf(S)){S.done=true;allOutFix();S.result='🏁 ALL OUT! Innings closed.'}
+ retP=false;render()}
+const app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function save(){if(!S)return;LS.set('cs_cur',{S,H:H.slice(-25)});let h=(LS.get('cs_hist')||[]).filter(x=>x.id!==S.id);h.unshift({id:S.id,ts:Date.now(),S});LS.set('cs_hist',h.slice(0,30))}
+function histHTML(){const h=LS.get('cs_hist')||[];if(!h.length)return'';
+ return `<button type="button" class="hbtn" id="hbtn">📂 Saved matches (${h.length})</button><div class="card histcard"><h2>Saved matches</h2>${h.map(e=>{const s=e.S;const st=s.done?(s.result||'Innings ended'):'In progress';
+ return `<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><div><b>${s.score}/${s.wk}</b> (${s.ov}.${s.lb}) · ${s.team?esc(s.team)+' · ':''}${s.innings===1?'1st':'2nd'} inns<div class="sub">${new Date(e.ts).toLocaleString()} · ${esc(st)}</div></div><div style="display:flex;gap:6px"><button style="padding:8px 12px" data-open="${e.id}">${s.done?'View':'Resume'}</button><button style="padding:8px 12px" data-del="${e.id}">🗑</button></div></div>`}).join('')}</div>`}
+function wireHist(){
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const id=+b.dataset.open;const cur=LS.get('cs_cur');const e=(LS.get('cs_hist')||[]).find(x=>x.id===id);if(!e)return;S=e.S;H=cur&&cur.S&&cur.S.id===id?(cur.H||[]):[];mode='RUN';askW=false;render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sure?';return}const id=+b.dataset.del;LS.set('cs_hist',(LS.get('cs_hist')||[]).filter(x=>x.id!==id));const c=LS.get('cs_cur');if(c&&c.S&&c.S.id===id)LS.del('cs_cur');setup()})}
+function drawBT(){const box=$('bt'),names=$('bow').value.split(',').map(x=>x.trim()).filter(Boolean),prev={};
+ box.querySelectorAll('select').forEach(s=>prev[s.dataset.n]=s.value);
+ box.innerHTML=names.length?`<label>Bowling style (tap to choose)</label>`+names.map((n,i)=>`<div class="row" style="margin:6px 0"><b>${esc(n)}</b><select data-bt="${i}" data-n="${esc(n)}" style="width:150px">${Object.entries(TL).map(([k,v])=>`<option value="${k}"${(prev[n]||'seam')===k?' selected':''}>${v}</option>`).join('')}</select></div>`).join(''):''}
+function runTags(T){const c=T.rcn,t=(l,n)=>`<span class="tag">${l}: ${n}</span>`;return c?[t('1s',c[1]||0),t('2s',c[2]||0),t('3s',c[3]||0),t('4s',T.fours),t('5s',c[5]||0),t('6s',T.sixes)].join(' '):`<span class="tag">${T.fours} fours</span> <span class="tag">${T.sixes} sixes</span>`}
+function miniCard(T){const ovf=b=>`${Math.floor(b/6)}.${b%6}`;
+ const bats=T.order.filter(n=>{const x=T.batters[n];return x.balls>0||x.out||n===T.striker||n===T.non}).map(n=>{const x=T.batters[n];return `<tr><td>${cn(n,typeof T==='undefined'?0:T)} <span class="mu">${x.out?esc(x.how||'out'):x.rh?'retired hurt':'not out'}</span></td><td>${x.runs}</td><td>${x.balls}</td><td>${x.fours}</td><td>${x.sixes}</td></tr>`}).join('');
+ const bows=T.bo.filter(n=>T.bow[n].balls>0).map(n=>{const x=T.bow[n];const e=x.balls?x.runs/(x.balls/6):0;return `<tr><td>${esc(n)}</td><td>${ovf(x.balls)}</td><td>${x.m||0}</td><td>${x.runs}</td><td>${x.wk}</td><td>${e.toFixed(2)}</td><td>${x.dots||0}</td><td>${x.wd||0}</td><td>${x.nb||0}</td></tr>`}).join('');
+ return `<table style="margin-top:8px"><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr>${bats}</table><table style="margin-top:10px"><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>Dt</th><th>Wd</th><th>Nb</th></tr>${bows}</table>${ptnDrop(T,'ptn1')}<div class="sub">${runTags(T)}</div><div class="sub">${T.fow.map(esc).join(' · ')}</div>`}
+const RO4=['Batter','Wicketkeeper','All-rounder','Bowler'];
+const isBw=r=>r==='Bowler'||r==='All-rounder';
+const legacyT=p=>[{name:p.team||'',players:p.order.map(n=>({n,role:(p.roles&&p.roles[n])||'Batter',style:'seam'}))},{name:p.opp||'',players:[...p.bo.map(n=>({n,role:(p.roles&&p.roles[n])||'Bowler',style:(p.btype&&p.btype[n])||'seam'})),...(p.oth||[]).map(n=>({n,role:'Batter',style:'seam'}))]}];
+const teamsOf=p=>p.teams||legacyT(p);
+window.RN=[{},{}];window.SN=[{},{}];
+const nmList=id=>$(id).value.split(',').map(x=>x.trim()).filter(Boolean);
+function drawAll(){
+ const P=window.PRE,PT=P?teamsOf(P):null;
+ const prev={};document.querySelectorAll('[data-k]').forEach(s=>prev[s.dataset.k]=s.value);
+ const bsPrev=$('bs').value,obPrev=$('ob').value;
+ window.RN=[{},{}];window.SN=[{},{}];
+ [0,1].forEach(t=>{
+  const list=nmList('p'+t);if(!list.includes(window.CP[t]))window.CP[t]=null;
+  $('rw'+t).innerHTML=list.length?'<label>Role, bowling style and captain (tick one)</label>'+list.map(n=>{
+   const f=PT&&PT[t].players.find(p=>p.n===n),kr='rl'+t+'|'+n,ks='st'+t+'|'+n;
+   const role=prev[kr]||(f&&f.role)||'Batter',st=prev[ks]||(f&&f.style)||'seam';
+   window.RN[t][n]=role;window.SN[t][n]=isBw(role)?st:'seam';
+   return `<div class="row rr"><span style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-cap="${t}" value="${esc(n)}" ${window.CP[t]===n?'checked':''} style="width:20px;height:20px;padding:0"><b>${esc(n)}</b></span><span style="display:flex;gap:6px"><select data-k="${esc(kr)}" style="width:125px">${RO4.map(r=>`<option${r===role?' selected':''}>${r}</option>`).join('')}</select>${isBw(role)?`<select data-k="${esc(ks)}" style="width:105px">${Object.entries(TL).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select>`:''}</span></div>`}).join(''):'';
+ });
+ document.querySelectorAll('[data-k]').forEach(s=>s.onchange=drawAll);
+ document.querySelectorAll('[data-cap]').forEach(c=>c.onchange=()=>{window.CP[c.dataset.cap]=c.checked?c.value:null;drawAll()});
+ const tn=[$('n0').value.trim()||'Team 1',$('n1').value.trim()||'Team 2'];
+ $('bs').innerHTML=tn.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
+ $('bs').value=P?String(1-(P.bt||0)):(bsPrev||'0');$('bs').disabled=!!P;
+ const fi=1-(+$('bs').value);
+ const bw=nmList('p'+fi).filter(n=>isBw(window.RN[fi][n]));
+ $('ob').innerHTML=bw.map(n=>`<option>${esc(n)}</option>`).join('');
+ if(bw.includes(obPrev))$('ob').value=obPrev;
+}
+function applyMode(){const g=$('gm').value==='G',w=$('wkt');w.innerHTML=wktOpts(g,parseInt(w.value)||10);$('ov').min=g?1:5;
+ $('mh').textContent=g?'Gully: 2 to 8 bowlers, no per-bowler over limit (no consecutive overs), any number of wickets, batters can bat more than once.':'Professional: min 5 overs and 5 wickets, players = wickets + 1, 5 to 8 bowlers, 1/5th and no-consecutive-overs rules, each batter bats once.';
+ updatePar();dlsUpd()}
+function openMod(title,el,save,onX,dirty){const m=$('rmod'),home=el.parentNode,nx=el.nextSibling;
+ $('rmt').textContent=title;$('rmb').appendChild(el);$('rms').style.display=save?'':'none';m.classList.add('open');
+ const close=()=>{home.insertBefore(el,nx);m.classList.remove('open')};
+ $('rmc').style.display='none';
+ const done=()=>{$('rmc').style.display='none';close()};
+ $('rms').onclick=done;$('rmk').onclick=()=>{$('rmc').style.display='none'};
+ $('rmd').onclick=()=>{if(onX)onX();done()};
+ $('rmx').onclick=()=>{if(dirty&&dirty())$('rmc').style.display='block';else done()}}
+function wireMods(){
+ document.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{const t=+b.dataset.vr,snap={},cp=window.CP[t];
+  document.querySelectorAll('#rw'+t+' [data-k]').forEach(x=>snap[x.dataset.k]=x.value);
+  const set=()=>document.querySelectorAll('#rw'+t+' [data-k]').forEach(x=>{if(snap[x.dataset.k]!==undefined)x.value=snap[x.dataset.k]});
+  openMod('Playing XI · '+($('n'+t).value.trim()||'Team '+(t+1)),$('rw'+t),true,()=>{window.CP[t]=cp;set();drawAll();set();drawAll()},()=>{const cur=[...document.querySelectorAll('#rw'+t+' [data-k]')];return window.CP[t]!==cp||cur.length!==Object.keys(snap).length||cur.some(x=>snap[x.dataset.k]!==x.value)})});
+ if($('hbtn'))$('hbtn').onclick=()=>openMod('Saved matches',document.querySelector('.histcard'),false,null)}
+function showErr(m){const e=$('err');if(e){e.textContent=m?'⚠️ '+m:'';if(m)e.scrollIntoView({block:'center',behavior:'smooth'})}}
+function setup(pre){
+ sumView=false;
+ if(!pre){const c=LS.get('cs_cur');if(c&&!c.paused){c.paused=true;LS.set('cs_cur',c)}}
+ window.PRE=pre||null;window.CP=pre?teamsOf(pre).map(t=>t.cap||null):[null,null];pitchSel=pre&&pre.pitch?pre.pitch:'';const PT=pre?teamsOf(pre):null,hid=pre?'style="display:none"':'';
+ app.innerHTML=`<h1>🏏 ${pre?'2nd innings setup':'Cricket Scorer'}</h1><div class="card"><h2>Match</h2>
+ <label>Mode</label><select id="gm"><option value="P">Professional</option><option value="G">Gully</option></select><div class="sub" id="mh"></div>
+ <label ${hid}>Innings</label><select id="inn" ${hid}><option value="1">1st innings</option><option value="2">2nd innings (chase)</option></select>
+ <label>Total overs</label><input id="ov" type="number" min="1" value="${pre?pre.maxOvers:20}">
+ <label>Total wickets</label><select id="wkt">${wktOpts(!!(pre&&pre.gully),(pre&&pre.maxWk)||10)}</select>
+ <div id="tg" style="display:${pre?'block':'none'}"><label>Target score</label><input id="tgt" type="number" min="1" value="${pre?pre.score+1:150}"><div class="sub" id="dlsinfo"></div><label>Rain method (used if overs are reduced)</label><select id="rmsel"><option value="dls">DLS (standard)</option><option value="pw"${pre&&pre.rm==='pw'?' selected':''}>Pitch-aware (PWR)</option></select></div>${pitchHTML()}</div>
+ ${[0,1].map(t=>`<div class="card"><h2>Team ${t+1}</h2><label>Team name (optional)</label><input id="n${t}" value="${PT?esc(PT[t].name||''):''}" placeholder="${t?'Australia':'India'}"><label>Playing XI (comma separated, in batting order)</label><textarea id="p${t}" rows="2" placeholder="${t?'Warner, Head, Smith, Labuschagne, Carey, Maxwell, Cummins, Starc, Zampa, Hazlewood, Lyon':'Rohit, Gill, Kohli, Pant, Hardik, Jadeja, Axar, Kuldeep, Bumrah, Siraj, Arshdeep'}">${PT?esc(PT[t].players.map(p=>p.n).join(', ')):''}</textarea><button type="button" class="vrb" data-vr="${t}">View roles</button><div id="rw${t}"></div></div>`).join('')}
+ <div><div class="card"><label style="margin-top:0">Batting team in this innings</label><select id="bs"></select>
+ <label>Opening bowler</label><select id="ob"></select>
+ <div id="err" style="color:var(--rd);font-weight:600;margin-top:10px"></div><button class="pri" id="go">${pre?'Start 2nd innings':'Start scoring'}</button>${pre?'':`<button id="tm" style="width:100%;margin-top:8px">🧪 Test mode</button>`}${pre?`<button id="cx" style="width:100%;margin-top:8px">Back to scorecard</button>`:''}</div>${pre?'':histHTML()}</div><div class="mod" id="rmod"><div class="mbox"><div class="mh"><b id="rmt"></b><button id="rmx" type="button">✕</button></div><div id="rmb"></div><div id="rmc" style="display:none;border:1px solid var(--rd);border-radius:10px;padding:8px;margin-top:8px"><b>Discard changes?</b><div class="sub">Your edits to roles, styles and captain will be lost.</div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6px"><button type="button" id="rmk">Keep editing</button><button type="button" id="rmd" class="w">Discard</button></div></div><button class="pri" id="rms" type="button">Save</button></div></div>`;
+ wirePitch();$('ov').oninput=()=>{updatePar();dlsUpd()};$('wkt').onchange=()=>{updatePar();dlsUpd()};updatePar();$('inn').onchange=e=>$('tg').style.display=e.target.value==='2'?'block':'none';
+ ['p0','p1','n0','n1'].forEach(i=>$(i).oninput=drawAll);$('bs').onchange=()=>{drawAll();dlsUpd()};
+ wireHist();drawAll();wireMods();$('gm').value=pre&&pre.gully?'G':'P';$('gm').disabled=!!pre;$('gm').onchange=applyMode;applyMode();if(pre){$('inn').value='2';$('rmsel').onchange=dlsUpd;$('cx').onclick=()=>render();dlsUpd()}else $('tm').onclick=()=>testMode();
+ $('go').onclick=()=>{
+  drawAll();
+  showErr('');const mw=Math.min(10,Math.max(1,parseInt($('wkt').value)||10)),mo=parseInt($('ov').value),inn=parseInt($('inn').value),tgt=parseInt($('tgt').value);
+  const bi=+$('bs').value,fi=1-bi,nm=[nmList('p0'),nmList('p1')];
+  const gl=$('gm').value==='G';
+  if(!(mo>0))return showErr('Enter valid overs.');
+  if(!gl){if(mo<5)return showErr('Professional mode needs at least 5 overs.');if(mw<5)return showErr('Professional mode needs at least 5 wickets.')}
+  else for(const t of [0,1])if(nm[t].length<3)return showErr(`${$('n'+t).value.trim()||'Team '+(t+1)} needs at least 3 players in Gully mode.`);
+  if(inn===2&&!(tgt>0))return showErr('Enter a valid target.');
+  for(const t of [0,1])if(nm[t].length<2||new Set(nm[t]).size!==nm[t].length)return showErr('Team '+(t+1)+' needs at least 2 players with unique names.');
+  for(const t of [0,1])if(!nm[t].some(n=>window.RN[t][n]==='Wicketkeeper'))return showErr(`${$('n'+t).value.trim()||'Team '+(t+1)} needs a wicketkeeper. Set one player's role to Wicketkeeper.`);
+  if(!gl)for(const t of [0,1])if(nm[t].length!==mw+1)return showErr(`${$('n'+t).value.trim()||'Team '+(t+1)} has ${nm[t].length} players. Professional mode needs exactly ${mw+1} (total wickets + 1).`);
+  for(const t of [0,1])if(!window.CP[t]||!nm[t].includes(window.CP[t]))return showErr(`Tick one captain for ${$('n'+t).value.trim()||'Team '+(t+1)}.`);
+  const order=nm[bi],bow=nm[fi].filter(n=>isBw(window.RN[fi][n]));
+  {const lo=gl?2:5;for(const t of [0,1]){const c=nm[t].filter(n=>isBw(window.RN[t][n])).length;if(c<lo||c>8)return showErr(`${$('n'+t).value.trim()||'Team '+(t+1)} has ${c} bowler${c===1?'':'s'}/all-rounder${c===1?'':'s'}. It needs between ${lo} and 8.`)}};
+  const btype={};bow.forEach(n=>btype[n]=window.SN[fi][n]||'seam');
+  const teams=[0,1].map(i=>({name:$('n'+i).value.trim()||'Team '+(i+1),players:nm[i].map(n=>({n,role:window.RN[i][n]||'Batter',style:window.SN[i][n]||'seam'})),cap:window.CP[i]}));
+  confirmXI(teams,bi,()=>{
+  const cur=bow.includes($('ob').value)?$('ob').value:bow[0];
+  const keeper=nm[fi].find(n=>window.RN[fi][n]==='Wicketkeeper')||'';
+  S={innings:inn,pitch:pitchSel,maxWk:mw,maxOvers:mo,target:inn===2?tgt:null,order,batters:{},score:0,wk:0,fours:0,sixes:0,rcn:{},
+   striker:order[0],non:order[1],lb:0,ov:0,fow:[],pr:0,pb:0,pm:[],next:2,log:[],done:false,result:'',bow:{},btype,wt:{},id:pre?pre.id:Date.now(),inn1:pre||null,teams,bt:bi,team:teams[bi].name,opp:teams[fi].name,keeper,bo:bow,cur,last:cur,need:false,maxBO:gl?999:mo<5?1:Math.floor(mo/5),xtra:gl?0:mo<5?0:mo%5,gully:gl,cap:teams[bi].cap,ocap:teams[fi].cap};
+  order.forEach(n=>S.batters[n]={runs:0,balls:0,out:false,fours:0,sixes:0,ms:[]});ptnBase();
+  bow.forEach(n=>S.bow[n]={balls:0,runs:0,wk:0});
+  if(inn===2&&pre){const N=pre.dlN||pre.maxOvers,wm2=wmOf(S),r1=dlT(N,0,wmOf(pre))-(pre.dlLost||0),r2=dlT(mo,0,wm2);S.dlS1=pre.score;S.dlr1=r1;S.dlr2s=r2;S.dlLost2=0;S.rm=($('rmsel')||{}).value||pre.rm||'dls';S.pwE1=pwV(N,0,wmOf(pre),S.pitch,N)-(pre.pwLost||0);S.pwE2s=pwV(mo,0,wm2,S.pitch,mo);S.pwLost2=0;S.dls=S.rm==='pw'?(Math.abs(S.pwE1-S.pwE2s)>.05&&tgt===pwTarget(pre.score,S.pwE1,S.pwE2s,1).v):(r1!==r2&&tgt===dlTarget(pre.score,r1,r2,1,wm2))}
+  else if(inn===1){S.dlN=mo;S.dlLost=0;S.pwLost=0;S.rm='dls'}
+  rainP=false;retP=false;H=[];mode='RUN';render();
+  });
+ };
+}
+
+const ballsBowled=()=>S.ov*6+S.lb;
+const crr=()=>{const o=S.ov+S.lb/6;return o>0?S.score/o:0};
+const rrr=()=>{if(S.innings!==2)return null;const bl=S.maxOvers*6-ballsBowled();return bl>0?Math.max(0,S.target-S.score)*6/bl:0};
+const ovTxt=()=>`${S.ov}.${S.lb}`;
+const say=m=>S.log.unshift(m);
+// DLS START
+// Duckworth-Lewis Standard Edition (ICC regs): resources in tenths of a percent, G50 = balanced-pitch 50-over par from this app.
+let rainP=false;
+const wmOf=T=>T.gully?(T.maxWk||10):Math.min(T.maxWk||10,T.order.length-1);
+const G50=(wm=10)=>parScore(50,'balanced',wm).par;
+const dlT=(o,wl,wm=10)=>Math.round(dlR(Math.max(0,o),wm-wl)*10);
+const dlFmt=t=>(t/10).toFixed(1);
+function dlTarget(s1,r1,r2,add,wm=10){if(r2<r1)return Math.floor(s1*r2/r1)+add;if(r2===r1)return s1+add;return s1+Math.floor((r2-r1)*G50(wm)/1000)+add}
+function rainTgt(T,add,rem){const wm=wmOf(T);
+ if(T.rm==='pw')return pwTarget(T.dlS1,T.pwE1,T.pwE2s-(T.pwLost2||0)-(rem?rem.pw:0),add).v;
+ return dlTarget(T.dlS1,T.dlr1,T.dlr2s-(T.dlLost2||0)-(rem?rem.dl:0),add,wm)}
+function dlApply(n,end,meth){const bb=ballsBowled();
+ if(!end){if(!(n>0)||n>=S.maxOvers)return `Enter fewer overs than the current ${S.maxOvers}.`;if(n*6<=bb)return `Revised overs must be more than the ${ovTxt()} already bowled. Use the "cannot resume" button instead.`}
+ H.push(JSON.stringify(S));S.rm=meth||S.rm||'dls';const mn=S.rm==='pw'?'Pitch-aware':'D/L';
+ const wm=wmOf(S),old=S.maxOvers,b4=dlT(old-bb/6,S.wk,wm),af=end?0:dlT(n-bb/6,S.wk,wm),lost=b4-af,pl=pwV(old-bb/6,S.wk,wm,S.pitch,old)-(end?0:pwV(n-bb/6,S.wk,wm,S.pitch,n)),lt=S.rm==='pw'?pl.toFixed(1)+' expected runs':dlFmt(lost)+'%';
+ (S.dlLog=S.dlLog||[]).push({at:ovTxt(),from:old,to:end?0:n,lost,pl,sc:`${S.score}/${S.wk}`});
+ if(!S.ppf)S.ppf=ppPhases(old,S.so);
+ if(S.innings===1){S.dlN=S.dlN||old;S.dlLost=(S.dlLost||0)+lost;S.pwLost=(S.pwLost||0)+pl}else{S.dlLost2=(S.dlLost2||0)+lost;S.pwLost2=(S.pwLost2||0)+pl}
+ if(end){S.done=true;
+  if(S.innings===1){S.result='🌧️ Innings ended by rain ('+mn+')';say(`🌧️ Rain: innings ended at ${S.score}/${S.wk} in ${ovTxt()} ov. Resources lost ${lt}`)}
+  else{const par=rainTgt(S,0),d=S.score-par;
+   S.dlRes=d>0?`${S.team} won by ${d} run${d===1?'':'s'} (${mn} method)`:d===0?`Match tied (${mn} method)`:`${S.opp} won by ${-d} run${d===-1?'':'s'} (${mn} method)`;
+   S.result='🌧️ Match ended by rain · '+mn+' par score '+par;say(`🌧️ Rain: match ended at ${S.score}/${S.wk} in ${ovTxt()} ov. D/L par score ${par}`)}
+  return''}
+ S.maxOvers=n;S.maxBO=S.gully?999:n<5?1:Math.floor(n/5);S.xtra=S.gully?0:n<5?0:n%5;
+ if(S.innings===2){S.target=rainTgt(S,1);S.dls=true;say(`🌧️ Rain: ${old}→${n} overs. Resources lost ${lt}. Revised target ${S.target}`);won()}
+ else say(`🌧️ Rain: ${old}→${n} overs. Resources lost ${lt}`);
+ return''}
+function dlsUpd(){const P=window.PRE,el=$('dlsinfo');if(!P||!el)return;const mo=parseInt($('ov').value);if(!(mo>0)){el.innerHTML='';return}
+ const bn=nmList('p'+$('bs').value).length,wm1=wmOf(P),wm2=$('gm').value==='G'?(parseInt($('wkt').value)||10):Math.min(parseInt($('wkt').value)||10,bn>1?bn-1:10);
+ if(($('rmsel')||{}).value==='pw'){const N0=P.dlN||P.maxOvers,E1=pwV(N0,0,wm1,pitchSel,N0)-(P.pwLost||0),E2=pwV(mo,0,wm2,pitchSel,mo),W=pwTarget(P.score,E1,E2,1);$('tgt').value=W.v;el.innerHTML=Math.abs(E1-E2)<=.05?'Pitch-aware: both sides have equal expected runs, so target = score + 1.':`Pitch-aware method · Team 1 ${E1.toFixed(1)} expected runs · Team 2 ${E2.toFixed(1)} · revised target ${W.v}. You can still edit the target.`;return}
+ const N=P.dlN||P.maxOvers,r1=dlT(N,0,wm1)-(P.dlLost||0),r2=dlT(mo,0,wm2),T=dlTarget(P.score,r1,r2,1,wm2);$('tgt').value=T;
+ el.innerHTML=r1===r2?'D/L: both sides have equal resources, so target = score + 1.':`D/L method · Team 1 resources ${dlFmt(r1)}% (${wm1} wkts) · Team 2 resources ${dlFmt(r2)}% (${wm2} wkts) · revised target ${T}${r2>r1?` (G50 = ${G50(wm2)})`:''}. You can still edit the target.`}
+function dlsLine(T){if(T.so)return'';let h='';const pw=T.rm==='pw';
+ if(T.innings===1&&T.dlLost)h+=pw?`<div class="sub">🌧️ Pitch-aware · overs ${T.dlN}→${T.maxOvers} · expected runs available ${(pwV(T.dlN,0,wmOf(T),T.pitch,T.dlN)-(T.pwLost||0)).toFixed(1)}</div>`:`<div class="sub">🌧️ D/L · overs ${T.dlN}→${T.maxOvers} · resources used ${dlFmt(dlT(T.dlN,0,wmOf(T))-T.dlLost)}%</div>`;
+ if(T.innings===2&&T.dlr1!=null){
+  if(T.dls||T.dlLost2)h+=pw?`<div class="sub">🌧️ Pitch-aware · Team 1 ${T.pwE1.toFixed(1)} · Team 2 ${(T.pwE2s-(T.pwLost2||0)).toFixed(1)} expected runs</div>`:`<div class="sub">🌧️ D/L · R1 ${dlFmt(T.dlr1)}% · R2 ${dlFmt(T.dlr2s-(T.dlLost2||0))}%</div>`;
+  if(!T.done){const bb=T.ov*6+T.lb,wm=wmOf(T),u=T.maxOvers-bb/6,par=rainTgt(T,0,{dl:dlT(u,T.wk,wm),pw:pwV(u,T.wk,wm,T.pitch,T.maxOvers)}),d=T.score-par;
+   h+=`<div class="sub">${pw?'Pitch-aware':'D/L'} par now <b>${par}</b> · ${d>=0?'ahead by '+d:'behind by '+(-d)}</div>`}}
+ return h}
+function dlCard(T){if(!T.dlLog||!T.dlLog.length)return'';
+ return `<div class="card"><h2>🌧️ Rain interruptions</h2><table><tr><th>At</th><th>Overs</th><th>Score</th><th>Lost</th></tr>${T.dlLog.map(x=>`<tr><td>${x.at}</td><td>${x.from}→${x.to||'end'}</td><td>${x.sc}</td><td>${T.rm==='pw'?(x.pl||0).toFixed(1)+' runs':dlFmt(x.lost)+'%'}</td></tr>`).join('')}</table></div>`}
+// DLS END
+// POWERPLAY START
+// <20 ov (incl. <5): one powerplay = 30% of the overs, nearest ball. 20 ov: 6 ov (same rule). 21-49 ov: 3 phases from table. 50 ov: 10+30+10.
+const PPT={21:[4,13,4],22:[5,13,4],23:[5,14,4],24:[5,14,5],25:[5,15,5],26:[5,16,5],27:[6,16,5],28:[6,17,5],29:[6,17,6],30:[6,18,6],31:[6,19,6],32:[7,19,6],33:[7,20,6],34:[7,20,7],35:[7,21,7],36:[7,22,7],37:[8,22,7],38:[8,23,7],39:[8,23,8],40:[8,24,8],41:[8,25,8],42:[9,25,8],43:[9,26,8],44:[9,26,9],45:[9,27,9],46:[9,28,9],47:[10,28,9],48:[10,29,9],49:[10,29,10]};
+const ovfb=b=>`${Math.floor(b/6)}.${b%6}`;
+function ppPhases(N,so){if(so||!(N>=1))return[];
+ if(N<=20)return[{from:0,to:Math.round(N*1.8)}];
+ let a;if(N<50)a=PPT[N];else{const x=Math.round(N/5);a=[x,N-2*x,x]}
+ if(!a)return[];let t=0;return a.map(o=>{const f=t;t+=o*6;return{from:f,to:t}})}
+const ppName=(i,n)=>n>1?'Powerplay '+(i+1):'Powerplay';
+function ppRec(legal){if(!legal)return;const bb=ballsBowled();(S.ppf||ppPhases(S.maxOvers,S.so)).forEach((p,i)=>{if(bb===p.to){S.ppr=S.ppr||{};S.ppr[i]={s:S.score,w:S.wk}}})}
+function ppRows(T){const ph=T.ppf||ppPhases(T.maxOvers,T.so),bb=T.ov*6+T.lb,pr=T.ppr||{};
+ return ph.map((p,i)=>{const prev=i?pr[i-1]:{s:0,w:0},rec=pr[i],nm=ppName(i,ph.length),rg=ovfb(p.from)+'–'+ovfb(p.to);
+  if(rec&&prev)return{nm,rg,st:'done',r:rec.s-prev.s,w:rec.w-prev.w};
+  if(bb>p.from&&prev)return{nm,rg,st:T.done?'ended':'live',r:T.score-prev.s,w:T.wk-prev.w,left:p.to-bb};
+  return{nm,rg,st:'none'}})}
+function ppLive(T){if(T.done||T.so)return'';const x=ppRows(T).find(q=>q.st==='live');if(!x)return'';
+ return `<div class="sub">⚡ <b>${x.nm}</b> · ${ovfb(x.left)} ov left · ${x.r}/${x.w} so far</div>`}
+function ppCard(T){const rows=ppRows(T);if(!rows.length)return'';
+ return `<div class="card"><h2>⚡ Powerplay</h2><table><tr><th>Phase</th><th>Overs</th><th>Runs</th><th>Wkts</th></tr>${rows.map(x=>`<tr><td>${x.nm}${x.st==='live'?' <span class="tag">live</span>':''}</td><td>${x.rg}</td><td>${x.st==='none'?'-':x.r}</td><td>${x.st==='none'?'-':x.w}</td></tr>`).join('')}</table></div>`}
+// POWERPLAY END
+
+// PARTNERSHIPS START
+// S.pl = finished partnerships [{n,a,b,ar,ab,br,bb,r,bl,e,o}] ; S.p0 = each current batter's runs/balls when this partnership began
+const hasK=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
+const ordn=n=>n+(['th','st','nd','rd'][(n%100>=11&&n%100<=13)?0:n%10<4?n%10:0]);
+function ptnBase(){S.p0={};[S.striker,S.non].forEach(n=>{const x=S.batters[n];if(x)S.p0[n]={r:x.runs,b:x.balls}})}
+function ptnPair(T,n,end,o){const a=T.striker,b=T.non,p0=T.p0;
+ const ct=m=>{const x=T.batters[m];return x&&hasK(p0,m)?{r:x.runs-p0[m].r,b:x.balls-p0[m].b}:null};
+ const A=ct(a),B=ct(b);
+ return{n,a,b,ar:A?A.r:null,ab:A?A.b:null,br:B?B.r:null,bb:B?B.b:null,r:T.pr,bl:T.pb,e:end,o:o||''}}
+function ptnRec(n,end,o){S.pl=S.pl||[];S.pl.push(ptnPair(S,n,end,o))}
+function ptnRows(T){const r=(T.pl||[]).slice();
+ if(T.striker&&T.non&&T.batters&&(T.pb>0||T.pr>0))r.push(Object.assign(ptnPair(T,(T.wk||0)+1,'live'),{live:true}));
+ return r}
+const ptnSR=(r,b)=>b>0?(r/b*100).toFixed(1):'–';
+function ptnTbl(T){const rows=ptnRows(T);
+ if(!rows.length)return `<div class="sub">${T.done?'No partnership data recorded':'No partnerships yet'}</div>`;
+ const c=(nm,r,b)=>`${esc(nm)} ${r} (${b})`;
+ return `<table class="ptb"><tr><th>Wkt</th><th>Batters</th><th>R</th><th>B</th><th>SR</th></tr>${rows.map(p=>{
+  const known=p.ar!=null&&p.br!=null,ex=known?p.r-p.ar-p.br:0,sub=[];
+  if(known)sub.push(c(p.a,p.ar,p.ab),c(p.b,p.br,p.bb));
+  if(ex>0)sub.push('extras '+ex);
+  if(p.live)sub.push(T.done?'<span class="tag">not out</span>':'<span class="tag">live</span>');
+  else if(p.e==='rh')sub.push(esc(p.o)+' retired hurt');
+  else if(p.o)sub.push(esc(p.o)+' out');
+  return `<tr><td>${ordn(p.n)}</td><td>${esc(p.a)} &amp; ${esc(p.b)}${sub.length?`<div class="mu ptc">${sub.join(' · ')}</div>`:''}</td><td><b>${p.r}</b></td><td>${p.bl}</td><td>${ptnSR(p.r,p.bl)}</td></tr>`}).join('')}</table>`}
+function ptnDrop(T,k){const n=ptnRows(T).length;
+ return `<details class="pdd" data-k="${k}"${OPEN[k]?' open':''} style="margin-top:8px"><summary>🤝 Partnerships${n?' ('+n+')':''}</summary>${ptnTbl(T)}</details>`}
+// PARTNERSHIPS END
+// SUMMARY START
+function sumInn(t){const ovf=b=>`${Math.floor(b/6)}.${b%6}`;
+ const played=n=>{const x=t.batters[n];return x.balls>0||x.out||x.rh||n===t.striker||n===t.non};
+ const bats=t.order.filter(played).map(n=>{const x=t.batters[n],sr=x.balls?(x.runs/x.balls*100).toFixed(1):'0.0';
+  return `<tr><td>${cn(n,t)} <span class="mu hw">${x.out?esc(x.how||'out'):x.rh?'retired hurt':'not out'}</span></td><td><b>${x.runs}</b></td><td>${x.balls}</td><td>${x.fours}</td><td>${x.sixes}</td><td>${sr}</td></tr>`}).join('');
+ const dnb=t.order.filter(n=>!played(n));
+ const ex=t.ex||{wd:0,nb:0,b:0},exT=ex.wd+ex.nb+ex.b+(ex.lb||0);
+ const bows=t.bo.filter(n=>t.bow[n].balls>0).map(n=>{const x=t.bow[n],e=x.balls?(x.runs/(x.balls/6)).toFixed(2):'0.00';
+  return `<tr><td>${cn(n,t)}</td><td>${ovf(x.balls)}</td><td>${x.m||0}</td><td>${x.runs}</td><td>${x.wk}</td><td>${e}</td><td>${x.dots||0}</td><td>${x.wd||0}</td><td>${x.nb||0}</td></tr>`}).join('');
+ const pp=ppRows(t).filter(x=>x.st!=='none').map(x=>`<div class="sub">⚡ ${esc(x.nm)} (${x.rg} ov): <b>${x.r}/${x.w}</b>${x.st==='live'||x.st==='ended'?' (innings ended)':''}</div>`).join('');
+ const wt=Object.entries(t.wt||{}).map(([k,v])=>`<span class="tag">${esc(k)} ${v}</span>`).join(' ');
+ const o=t.ov+t.lb/6,rr=o>0?(t.score/o).toFixed(2):'0.00';
+ const title=t.so?'⚡ Super Over '+t.so:t.innings===1?'1st innings':'2nd innings';
+ return `<section class="card smi" data-i="IDX"><div class="smh"><b>${title} · ${esc(t.team||'')}</b><span><b>${t.score}/${t.wk}</b> (${t.ov}.${t.lb} ov) · RR ${rr}${t.innings===2&&t.target?` · Target ${t.target}`:''}</span></div>
+ <div class="smcols"><div><h3>Batting</h3><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>${bats}</table>
+ ${dnb.length?`<div class="sub">Did not bat: ${dnb.map(n=>cn(n,t)).join(', ')}</div>`:''}
+ <div class="sub">Extras <b>${exT}</b> (wd ${ex.wd}, nb ${ex.nb}, b ${ex.b}, lb ${ex.lb||0}) · ${t.fours} fours · ${t.sixes} sixes</div>
+ ${wt?`<div class="sub">${wt}</div>`:''}
+ ${(t.fow||[]).length?`<h3>Fall of wickets</h3><div class="sub">${t.fow.map(esc).join(' · ')}</div>`:''}</div>
+ <div><h3>Bowling · ${esc(t.opp||'')}</h3><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Eco</th><th>Dt</th><th>Wd</th><th>Nb</th></tr>${bows}</table>
+ <h3>Partnerships</h3>${ptnTbl(t)}${pp?`<h3>Powerplay</h3>${pp}`:''}${dlCard(t)}</div></div></section>`}
+function sumRender(){
+ const chain=[];for(let t=S;t;t=t.inn1)chain.unshift(t);
+ const res=resText(S)||S.result||'';
+ app.innerHTML=`<div class="sm"><div class="row hdr"><h1>📋 Match summary</h1><span><button id="smb" type="button">← Back</button> <button id="smn" type="button">New match</button></span></div>
+ ${res?`<div class="banner">${esc(res)}</div>`:''}
+ <div class="smt">${chain.map((t,i)=>`<button type="button" data-t="${i}" class="${i===0?'on':''}">${esc(t.so?'Super Over '+t.so:t.innings===1?'1st':'2nd')} · ${esc(t.team||'')} ${t.score}/${t.wk}</button>`).join('')}</div>
+ <div class="smg">${chain.map((t,i)=>sumInn(t).replace('data-i="IDX"',`data-i="${i}"`).replace('class="card smi"',`class="card smi${i===0?' on':''}"`)).join('')}</div></div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));app.querySelectorAll('.smi').forEach(x=>x.classList.toggle('on',x.dataset.i===b.dataset.t))});
+ $('smb').onclick=()=>{sumView=false;render()};
+ $('smn').onclick=()=>setup();
+ window.scrollTo(0,0)}
+// SUMMARY END
+
+function addBat(b,r){const x=S.batters[b];x.runs+=r;if(r===4)x.fours++;else if(r===6)x.sixes++}
+function cnt(r){if(S.rcn&&(r===1||r===2||r===3||r===5))S.rcn[r]=(S.rcn[r]||0)+1}
+function team(r){if(r===4)S.fours++;else if(r===6)S.sixes++}
+function bMile(n){const x=S.batters[n];MS.forEach(m=>{if(x.runs>=m&&!x.ms.includes(m)){x.ms.push(m);say(`🏅 ${n} reaches ${m} in ${x.balls} balls!`)}})}
+function pMile(){MS.forEach(m=>{if(S.pr>=m&&!S.pm.includes(m)){S.pm.push(m);say(`🤝 Partnership reaches ${m} runs in ${S.pb} balls!`)}})}
+function swap(){[S.striker,S.non]=[S.non,S.striker]}
+function won(){if(S.innings===2&&S.score>=S.target){S.done=true;S.result=`🎉 TARGET ACHIEVED! ${S.score}/${S.wk}`;say(S.result);return true}return false}
+
+const defSk=(t,who,rc)=>t==='Run out'&&(rc%2===0?who==='str':who!=='str')?'surv':'new';
+function play(ev,runs,info){
+ if(S.done||S.need)return;
+ if(S.fh&&ev==='W'&&!(info&&info.type==='Run out'))return;
+ H.push(JSON.stringify(S));S.ex=S.ex||{wd:0,nb:0,b:0,lb:0};if(!S.ovFirst)S.ovFirst=S.cur;
+ const b=S.striker;let sw=false,legal=false,tag='',overEnd=false;const bw=S.bow[S.cur];const rb4=bw.runs;
+ if(ev==='RUN'){
+  addBat(b,runs);S.batters[b].balls++;S.score+=runs;S.pr+=runs;S.pb++;legal=true;
+  bMile(b);pMile();team(runs);cnt(runs);if(runs%2)sw=true;bw.balls++;bw.runs+=runs;if(!runs)bw.dots=(bw.dots||0)+1;tag=runs===0?'•':String(runs);
+ }else if(ev==='B'||ev==='LB'){
+  S.batters[b].balls++;S.score+=runs;S.pr+=runs;S.pb++;legal=true;
+  pMile();if(runs%2)sw=true;bw.balls++;if(ev==='LB')S.ex.lb=(S.ex.lb||0)+runs;else S.ex.b+=runs;if(!runs)bw.dots=(bw.dots||0)+1;tag=runs+(ev==='LB'?' lb':' bye');
+ }else if(ev==='WD'){
+  const t=runs+1;S.score+=t;S.pr+=t;pMile();if(runs%2)sw=true;bw.runs+=runs+1;bw.wd=(bw.wd||0)+runs+1;S.ex.wd+=runs+1;tag='Wd'+(runs?'+'+runs:'');
+ }else if(ev==='NB'){
+  const t=runs+1;S.score+=t;S.pr+=t;S.pb++;S.batters[b].balls++;
+  const nk=(info&&info.kind)||'bat';
+  if(nk==='bat'){if(runs>0){addBat(b,runs);cnt(runs)}bw.runs+=runs+1}else{bw.runs+=1;if(nk==='lb')S.ex.lb=(S.ex.lb||0)+runs;else S.ex.b+=runs}
+  if(nk==='bat')team(runs);if(runs%2)sw=true;bMile(b);pMile();bw.nb=(bw.nb||0)+1;S.ex.nb+=1;tag='Nb'+(runs?'+'+runs+(nk==='bye'?'b':nk==='lb'?'lb':''):'');
+ }else if(ev==='W'){
+  const ext=(info&&info.ext)||null,nkw=(info&&info.kind)||'bat';
+  const wo=ext?`${S.ov}.${S.lb}`:S.lb===5?`${S.ov+1}.0`:`${S.ov}.${S.lb+1}`;
+  const wt=(info&&info.type)||'Bowled',fld=((info&&info.fielder)||'').trim(),out=(info&&info.who==='non')?S.non:b;if(ext!=='WD')S.batters[b].balls++;if(ext){S.score+=1;S.pr+=1;bw.runs+=1;if(ext==='WD'){bw.wd=(bw.wd||0)+1;S.ex.wd+=1}else{bw.nb=(bw.nb||0)+1;S.ex.nb+=1}}S.batters[out].out=true;S.batters[out].how=wt==='Run out'?(fld?`run out (${fld})`:'run out'):wt==='Caught'?(fld===S.cur?`c & b ${S.cur}`:`c ${fld?fld+' ':''}b ${S.cur}`):wt==='LBW'?`lbw b ${S.cur}`:wt==='Stumped'?`st ${fld?'†'+fld+' ':''}b ${S.cur}`:wt==='Hit wicket'?`hit wkt b ${S.cur}`:`b ${S.cur}`;if(fld){S.fl=S.fl||[];if(!S.fl.includes(fld))S.fl.push(fld)}S.wt=S.wt||{};S.wt[wt]=(S.wt[wt]||0)+1;S.wk++;if(ext!=='WD')S.pb++;const rc=wt==='Run out'?(info.runs||0):0;
+  if(rc){S.score+=rc;S.pr+=rc;
+   if(ext==='WD'){bw.runs+=rc;bw.wd=(bw.wd||0)+rc;S.ex.wd+=rc}
+   else if(ext==='NB'&&nkw!=='bat'){if(nkw==='lb')S.ex.lb=(S.ex.lb||0)+rc;else S.ex.b+=rc}
+   else{addBat(b,rc);cnt(rc);team(rc);bw.runs+=rc;bMile(b)}}
+  say(`💥 WICKET! ${out} ${S.batters[out].how}. Partnership: ${S.pr} runs in ${S.pb} balls`);
+  S.fow.push(`${S.wk}-${S.score}  ${out} ${S.batters[out].how} (${wo} ov)`);
+  ptnRec(S.wk,'w',out);S.pr=0;S.pb=0;S.pm=[];
+  {const surv=out===b?S.non:b;const avail=availB();
+  const dAtA=wt==='Run out'&&(rc%2===0?out===b:out!==b);
+  if(avail.length){const nb=(info&&info.nb&&avail.includes(info.nb))?info.nb:avail[0];S.next++;S.batters[nb].out=false;S.batters[nb].rh=false;
+   const sv=info&&info.strike?info.strike==='surv':dAtA;
+   if(sv){S.striker=surv;S.non=nb}else{S.striker=nb;S.non=surv}}else{S.striker=surv}}
+  ptnBase();
+  if(!ext){bw.balls++;if(!rc)bw.dots=(bw.dots||0)+1;legal=true}if(wt!=='Run out')bw.wk++;tag=(ext==='WD'?'Wd+':ext==='NB'?'Nb+':'')+'W'+(wt==='Run out'?` (RO${rc?'+'+rc:''})`:'');
+ }
+ {const fk=ev==='W'&&info&&info.ext?info.ext:ev;if(fk==='NB')S.fh=true;else if(fk!=='WD')S.fh=false}
+ if(legal)S.lb++;S.ovRc=(S.ovRc||0)+(bw.runs-rb4);if(legal){S.ovBy=S.ovBy||{};S.ovBy[S.cur]=(S.ovBy[S.cur]||0)+1}
+ const entry=`${ovTxt()} · ${tag} · ${S.score}/${S.wk}`;
+ S.log.unshift(entry);(S.ob=S.ob||[]).push(tag);ppRec(legal);
+ // move entry above milestone messages for readability
+ if(sw)swap();
+ if(S.lb===6){
+  S.ov++;S.lb=0;swap();S.last=S.cur;S.last2=S.ovFirst&&S.ovFirst!==S.cur?S.ovFirst:null;S.ovFirst=null;overEnd=true;if(!S.ovRc&&S.ovBy&&S.ovBy[S.cur]===6){S.bow[S.cur].m=(S.bow[S.cur].m||0)+1;say(`🧤 Maiden over by ${S.cur}!`)}S.ovRc=0;S.ovBy={};(S.ovs=S.ovs||[]).push(Object.assign({x:S.ov,s:S.score,w:S.wk},S.so?{}:wpSnap()));S.prevOb=S.ob;S.ob=[];
+  say(`📺 End of over ${S.ov}: ${S.score}/${S.wk}, RR ${crr().toFixed(2)}${S.innings===2?' · Req '+rrr().toFixed(2):''} · ${S.cur} ${S.bow[S.cur].wk}/${S.bow[S.cur].runs}`);
+ }
+ if(won()){render();return}
+ if(S.wk>=wmOf(S)){S.done=true;allOutFix();S.result='🏁 ALL OUT! Innings closed.'}
+ else if(S.ov>=S.maxOvers&&S.lb===0){S.done=true;S.result='🏁 Overs limit reached! Innings closed.'}
+ if(overEnd&&!S.done)S.need=true;
+ mode='RUN';nbk='bat';wExt=null;render();
+}
+function undo(){if(!H.length)return;S=JSON.parse(H.pop());mode='RUN';render()}
+
+function resText(T){if(!T.done||/manually/.test(T.result||''))return'';if(T.dlRes)return T.dlRes;
+ const sfx=T.dls?(T.rm==='pw'?' (Pitch-aware method)':' (D/L method)'):'';const w=wmOf(T)-T.wk;
+ if(T.so===2)return T.score>=T.target?`${T.team} won the Super Over`:T.score===T.target-1?'Super Over tied':`${T.opp} won the Super Over`;
+ if(T.so||T.innings!==2)return'';
+ return T.score>=T.target?`${T.team||'2nd innings side'} won by ${w} wicket${w===1?'':'s'}${sfx}`:T.score===T.target-1?'Match tied'+sfx:`${T.opp||'1st innings side'} won by ${T.target-1-T.score} runs${sfx}`}
+function graph(T){const pts=(T.ovs||[]).slice();if(T.lb>0)pts.push({x:T.ov+T.lb/6,s:T.score,w:T.wk});
+ if(!pts.length)return'<div class="sub">No overs completed.</div>';
+ const W=320,Ht=170,L=30,Bm=22,Tp=10,R=8,mx=Math.max(T.maxOvers,pts[pts.length-1].x);
+ const rr=pts.map(p=>({x:p.x,y:p.s/p.x,w:p.w}));
+ const rq=T.innings===2?pts.filter(p=>p.x<T.maxOvers).map(p=>({x:p.x,y:Math.max(0,T.target-p.s)/(T.maxOvers-p.x)})):[];
+ const bars=pts.map((p,i)=>({a:i?pts[i-1].x:0,x:p.x,y:p.s-(i?pts[i-1].s:0)}));
+ const my=Math.max(6,...rr.map(a=>a.y),...rq.map(a=>a.y),...bars.map(a=>a.y))*1.1;
+ const X=v=>L+v/mx*(W-L-R),Y=v=>Ht-Bm-v/my*(Ht-Bm-Tp);
+ const line=(a,c,d)=>a.length?`<polyline style="fill:none;stroke:var(${c});stroke-width:2" ${d?'stroke-dasharray="5 4"':''} points="${a.map(p=>X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ')}"/>`:'';
+ const bs=bars.map(p=>`<rect x="${(X(p.a)+1).toFixed(1)}" y="${Y(p.y).toFixed(1)}" width="${Math.max(1,X(p.x)-X(p.a)-2).toFixed(1)}" height="${(Ht-Bm-Y(p.y)).toFixed(1)}" style="fill:var(--ac2);stroke:var(--ac);stroke-width:.5"/>`).join('');
+ const wk=rr.filter((p,i)=>p.w>(i?rr[i-1].w:0)).map(p=>`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4" style="fill:var(--rd)"/>`).join('');
+ const gy=[0,.5,1].map(f=>{const v=my/1.1*f;return `<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--bd)"/><text x="${L-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" style="font-size:9px;fill:var(--mu)">${v.toFixed(0)}</text>`}).join('');
+ const st=Math.max(1,Math.ceil(mx/10)),gx=[];for(let v=st;v<=mx;v+=st)gx.push(`<text x="${X(v).toFixed(1)}" y="${Ht-8}" text-anchor="middle" style="font-size:9px;fill:var(--mu)">${v}</text>`);
+ return `<svg viewBox="0 0 ${W} ${Ht}" width="100%" role="img" aria-label="Run rate graph">${gy}${bs}${line(rr,'--ac')}${line(rq,'--rd',1)}${wk}${gx.join('')}</svg><div class="sub">Bars: runs per over · green line: run rate${rq.length?' · red dashed: required rate':''} · red dots: wickets</div>`}
+function textCard(T){const arr=[];for(let t=T;t;t=t.inn1)arr.unshift(t);
+ const ovf=b=>`${Math.floor(b/6)}.${b%6}`;
+ const parts=arr.map(t=>{const L=[];L.push(`${t.so?'SUPER OVER '+t.so:(t.innings===1?'1ST INNINGS':'2ND INNINGS')} - ${t.team||''} ${t.score}/${t.wk} (${t.ov}.${t.lb} ov)`);
+  if(t.innings===2)L.push(`Target ${t.target}`);if(t.pitch)L.push('Pitch: '+pitchName(t.pitch));ppRows(t).forEach(x=>{if(x.st!=='none')L.push(`${x.nm} (${x.rg} ov): ${x.r}/${x.w}${x.st==='live'?' (in progress)':x.st==='ended'?' (innings ended)':''}`)});(t.dlLog||[]).forEach(x=>L.push(`${t.rm==='pw'?'Pitch-aware':'D/L'} interruption at ${x.at} (${x.sc}): ${x.from} -> ${x.to||'innings ended'} overs, resources lost ${t.rm==='pw'?(x.pl||0).toFixed(1)+' expected runs':dlFmt(x.lost)+'%'}`));if((t.dls||t.dlLost2)&&t.rm==='pw')L.push(`Pitch-aware: Team 1 ${(t.pwE1||0).toFixed(1)}, Team 2 ${((t.pwE2s||0)-(t.pwLost2||0)).toFixed(1)} expected runs`);else if(t.dls||t.dlLost2)L.push(`D/L: R1 ${dlFmt(t.dlr1)}%, R2 ${dlFmt(t.dlr2s-(t.dlLost2||0))}%`);
+  t.order.forEach(n=>{const x=t.batters[n];if(x.balls>0||x.out||n===t.striker||n===t.non){const sr=x.balls?(x.runs/x.balls*100).toFixed(1):'0.0';L.push(`  ${n} ${x.out?(x.how||'out'):x.rh?'retired hurt':'not out'}  ${x.runs} (${x.balls}) 4s:${x.fours} 6s:${x.sixes} SR ${sr}`)}});
+  const ex=t.ex||{wd:0,nb:0,b:0};L.push(`  Extras ${ex.wd+ex.nb+ex.b+(ex.lb||0)} (wd ${ex.wd}, nb ${ex.nb}, b ${ex.b}, lb ${ex.lb||0})`);if(t.rcn)L.push(`  Team runs: 1s ${t.rcn[1]||0}, 2s ${t.rcn[2]||0}, 3s ${t.rcn[3]||0}, 4s ${t.fours}, 5s ${t.rcn[5]||0}, 6s ${t.sixes}`);
+  L.push('  Bowling ('+(t.opp||'')+')');
+  t.bo.forEach(n=>{const x=t.bow[n];if(x.balls>0)L.push(`  ${n} ${ovf(x.balls)}-${x.m||0}-${x.runs}-${x.wk}  Econ ${(x.runs/(x.balls/6)).toFixed(2)}  Dots ${x.dots||0} Wd ${x.wd||0} Nb ${x.nb||0}`)});
+  if(t.fow.length)L.push('  FOW: '+t.fow.join('; '));return L.join('\n')});
+ const rs=resText(T);return parts.join('\n\n')+(rs?'\n\nRESULT: '+rs:'')}
+function copyTxt(t){const m=$('xmsg'),x=$('xt');const fb=()=>{x.style.display='block';x.value=t;x.select();m.textContent='Select all and copy the text above.'};try{navigator.clipboard.writeText(t).then(()=>{m.textContent='Copied to clipboard ✓'},fb)}catch(e){fb()}}
+async function saveFile(blob,name){
+ try{const c=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(c){await c.save({filename:name,data:blob});return'saved'}}catch(e){if(e&&e.code==='declined')return'declined'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return'saved'}
+async function dlTxt(t){try{const r=await saveFile(new Blob([t],{type:'text/plain'}),'cricket-scorecard.txt');$('xmsg').textContent=r==='declined'?'Save cancelled.':'Saved ✓'}catch(e){$('xmsg').textContent='Could not save here. Use Copy or Share.'}}
+let libP=null;
+function loadLibs(){if(libP)return libP;const ld=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('PDF library failed to load'));document.head.appendChild(s)});
+ libP=(window.html2canvas&&window.jspdf)?Promise.resolve():Promise.all([ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+ libP.catch(()=>{libP=null});return libP}
+function inningsHTML(T,label,extra){
+ const ovf=b=>`${Math.floor(b/6)}.${b%6}`,ex=T.ex||{wd:0,nb:0,b:0};
+ const played=n=>{const x=T.batters[n];return x.balls>0||x.out||n===T.striker||n===T.non};
+ const bat=T.order.filter(played).map(n=>{const x=T.batters[n],sr=x.balls?x.runs/x.balls*100:0;return `<tr><td>${esc(n)} <span class="mu">${x.out?esc(x.how||'out'):x.rh?'retired hurt':'not out'}</span></td><td>${x.runs}</td><td>${x.balls}</td><td>${x.fours}</td><td>${x.sixes}</td><td>${sr.toFixed(1)}</td></tr>`}).join('');
+ const dnb=T.order.filter(n=>!played(n));
+ const bow=T.bo.filter(n=>T.bow[n].balls>0).map(n=>{const x=T.bow[n],e=x.runs/(x.balls/6);return `<tr><td>${cn(n,T)} <small class="mu">${TL[T.btype[n]]||''}</small></td><td>${ovf(x.balls)}</td><td>${x.m||0}</td><td>${x.runs}</td><td>${x.wk}</td><td>${e.toFixed(2)}</td><td>${x.dots||0}</td><td>${x.wd||0}</td><td>${x.nb||0}</td></tr>`}).join('');
+ const tov=T.ov+T.lb/6,crr=tov>0?T.score/tov:0;
+ const wtg=Object.entries(T.wt||{}).map(([k,v])=>`<span class="tag">${k} ${v}</span>`).join(' ');
+ return `<div class="banner">${label}</div>${extra||''}
+ <div class="card"><div class="row"><span class="big">${T.score}/${T.wk}</span><div style="text-align:right"><b style="font-size:22px">${T.ov}.${T.lb}</b> <span class="mu">/ ${T.maxOvers} ov</span></div></div><div class="sub">Run rate ${crr.toFixed(2)}${T.innings===2?` · Target ${T.target}`:''}${T.pitch?` · Pitch: ${pitchName(T.pitch)}`:''}</div></div>
+ <div class="card"><h2>Batting · ${esc(T.team||'')}</h2><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>${bat}</table>
+ ${dnb.length?`<div class="sub">Did not bat: ${dnb.map(esc).join(', ')}</div>`:''}
+ <div class="sub">Extras: <b>${ex.wd+ex.nb+ex.b+(ex.lb||0)}</b> (wd ${ex.wd}, nb ${ex.nb}, b ${ex.b}, lb ${ex.lb||0})</div>
+ <div class="sub">${runTags(T)}</div>${wtg?`<div class="sub">Wickets: ${wtg}</div>`:''}</div>
+ <div class="card"><h2>Bowling · ${esc(T.opp||'')}</h2><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>Dt</th><th>Wd</th><th>Nb</th></tr>${bow}</table></div>
+ <div class="card"><h2>🤝 Partnerships</h2>${ptnTbl(T)}</div>
+ ${dlCard(T)}${ppCard(T)}<div class="card"><h2>Fall of wickets</h2>${T.fow.length?T.fow.map(f=>`<div style="padding:3px 0">${esc(f)}</div>`).join(''):'<span class="mu">None</span>'}</div>
+ <div class="card"><h2>Run rate graph</h2>${graph(T)}</div>`}
+async function makeMatchPdf(){
+ await loadLibs();
+ const arr=[];for(let t=S;t;t=t.inn1)arr.unshift(t);
+ const mains=arr.filter(t=>!t.so),res=resText(mains[mains.length-1]);
+ const root=document.documentElement,prevTheme=root.getAttribute('data-theme');
+ root.setAttribute('data-theme','light');document.body.classList.add('pdfmode');
+ try{
+  const {jsPDF}=window.jspdf,PW=210,PH=297;let pdf=null;
+  for(let i=0;i<mains.length;i++){
+   const T=mains[i],last=i===mains.length-1;
+   app.innerHTML=inningsHTML(T,`${esc(T.team||'Team')} · ${T.innings===1?'1st':'2nd'} innings`,last&&res?`<div class="banner" style="background:var(--yl)">🏆 ${esc(res)}</div>`:'');
+   app.querySelectorAll('svg *').forEach(el=>{const st=el.getAttribute('style')||'';if(st.includes('var(')){const cs=getComputedStyle(el);el.style.fill=cs.fill;el.style.stroke=cs.stroke}});
+   await new Promise(r=>setTimeout(r,80));
+   const bg=getComputedStyle(document.body).backgroundColor;
+   const cv=await window.html2canvas(app,{scale:2,backgroundColor:bg,useCORS:true,logging:false});
+   const mm=cv.height*PW/cv.width,pageH=Math.max(PH,mm);
+   if(!pdf)pdf=new jsPDF({unit:'mm',format:[PW,pageH]});else pdf.addPage([PW,pageH]);
+   pdf.setFillColor(244,246,243);pdf.rect(0,0,PW,pageH,'F');
+   pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,PW,mm);
+  }
+  const nm=x=>(x||'team').replace(/[^\w-]+/g,'-');
+  return await saveFile(pdf.output('blob'),`cricket-match-${nm(mains[0].team)}-vs-${nm(mains[0].opp)}.pdf`);
+ }finally{document.body.classList.remove('pdfmode');if(prevTheme)root.setAttribute('data-theme',prevTheme);else root.removeAttribute('data-theme');render()}
+}
+async function makePdf(){
+ await loadLibs();
+ const root=document.documentElement,prevTheme=root.getAttribute('data-theme');
+ root.setAttribute('data-theme','light');document.body.classList.add('pdfmode');
+ app.querySelectorAll('details').forEach(d=>d.open=true);
+ try{
+  app.querySelectorAll('svg *').forEach(el=>{const st=el.getAttribute('style')||'';if(st.includes('var(')){const cs=getComputedStyle(el);el.style.fill=cs.fill;el.style.stroke=cs.stroke}});
+  await new Promise(r=>setTimeout(r,80));
+  const SC=2,top=app.getBoundingClientRect().top,bg=getComputedStyle(document.body).backgroundColor;
+  const cuts=[...app.children].map(c=>(c.getBoundingClientRect().bottom-top)*SC).filter(v=>v>0);
+  const cv=await window.html2canvas(app,{scale:SC,backgroundColor:bg,useCORS:true,logging:false});
+  const {jsPDF}=window.jspdf,PW=210,PH=297,mm=cv.height*PW/cv.width,pageH=Math.max(PH,mm);
+  const pdf=new jsPDF({unit:'mm',format:[PW,pageH]});
+  pdf.setFillColor(244,246,243);pdf.rect(0,0,PW,pageH,'F');
+  pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,PW,mm);
+  return await saveFile(pdf.output('blob'),`cricket-${(S.team||'scorecard').replace(/[^\w-]+/g,'-')}.pdf`);
+ }finally{document.body.classList.remove('pdfmode');if(prevTheme)root.setAttribute('data-theme',prevTheme);else root.removeAttribute('data-theme');render()}
+}
+function soSetup(stage){const f=S,T=teamsOf(f),bi=stage===1?(f.bt||0):1-(f.bt||0),fi=1-bi;
+ const bat=T[bi].players,bowl=T[fi].players.filter(p=>isBw(p.role));
+ const o=(a,k)=>a.map((p,i)=>`<option${i===k?' selected':''}>${esc(p.n)}</option>`).join('');
+ const rnd=stage===1?(f.so?(f.soN||1)+1:1):(f.soN||1);
+ app.innerHTML=`<h1>⚡ Super Over ${stage}${rnd>1?' · round '+rnd:''}</h1><div class="card"><div class="sub">${esc(T[bi].name||'Batting team')} bat · 1 over, 2 wickets${stage===2?' · target '+(f.score+1):''}</div>
+ <label>Batter 1</label><select id="sb0">${o(bat,0)}</select><label>Batter 2</label><select id="sb1">${o(bat,1)}</select><label>Batter 3 (next man)</label><select id="sb2">${o(bat,2)}</select>
+ <label>Bowler (${esc(T[fi].name||'bowling team')})</label><select id="sbw">${bowl.map(p=>`<option>${esc(p.n)}</option>`).join('')}</select>
+ <div id="err" style="color:var(--rd);font-weight:600;margin-top:10px"></div><button class="pri" id="sgo">Start Super Over ${stage}</button><button id="scx" style="width:100%;margin-top:8px">Back</button></div>`;
+ $('scx').onclick=()=>render();
+ $('sgo').onclick=()=>{const order=[$('sb0').value,$('sb1').value,$('sb2').value],bn=$('sbw').value;
+  if(new Set(order).size<3||!bn)return showErr('Pick 3 different batters and a bowler.');
+  const bp=bowl.find(p=>p.n===bn),kp=T[fi].players.find(p=>p.role==='Wicketkeeper');
+  S={innings:stage,pitch:f.pitch||'',maxWk:2,maxOvers:1,target:stage===2?f.score+1:null,order,batters:{},score:0,wk:0,fours:0,sixes:0,striker:order[0],non:order[1],lb:0,ov:0,fow:[],pr:0,pb:0,pm:[],next:2,log:[],done:false,result:'',bow:{[bn]:{balls:0,runs:0,wk:0}},btype:{[bn]:(bp&&bp.style)||'seam'},wt:{},id:f.id,inn1:f,teams:T,bt:bi,team:T[bi].name,opp:T[fi].name,cap:T[bi].cap,ocap:T[fi].cap,keeper:kp?kp.n:'',bo:[bn],cur:bn,last:bn,need:false,maxBO:1,xtra:0,so:stage,soN:rnd,ex:{wd:0,nb:0,b:0}};
+  order.forEach(n=>S.batters[n]={runs:0,balls:0,out:false,fours:0,sixes:0,ms:[]});ptnBase();H=[];mode='RUN';render()}}
+var xiOpen=false;
+function xiHTML(){
+ if(!S.teams)return'';
+ const tm=S.teams.map((t,i)=>`<div class="sub" style="margin-top:8px"><b>${esc(t.name)}</b> <span class="mu">· ${i===S.bt?'batting':'bowling'}</span></div>${t.players.map((p,k)=>`<div class="row" style="padding:2px 0"><span>${k+1}. ${esc(p.n)}${p.n===t.cap?' (c)':''}</span><span class="mu">${esc(p.role||'Batter')}</span></div>`).join('')}`).join('');
+ return `<details id="xid"${xiOpen?' open':''} ontoggle="xiOpen=this.open" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">👥 Playing XI · both teams</summary>${tm}</details>`}
+function confirmXI(teams,bi,onOk){
+ const old=document.getElementById('cfm');if(old)old.remove();
+ const m=document.createElement('div');m.className='mod open';m.id='cfm';
+ m.innerHTML=`<div class="mbox"><div class="mh"><b>Confirm playing XI</b></div><div style="overflow-y:auto;min-height:0">${teams.map((t,i)=>`<div class="card"><h2>${esc(t.name)} · ${i===bi?'batting':'bowling'}</h2>${t.players.map((p,k)=>`<div class="row" style="padding:2px 0"><span>${k+1}. ${esc(p.n)}${p.n===t.cap?' (c)':''}</span><span class="mu">${esc(p.role||'Batter')}</span></div>`).join('')}</div>`).join('')}</div><div class="row" style="gap:8px;margin-top:8px"><button type="button" id="cfx" style="flex:1">Cancel</button><button type="button" class="pri" id="cfo" style="flex:1;margin:0">Confirm</button></div></div>`;
+ document.body.appendChild(m);
+ m.querySelector('#cfx').onclick=()=>m.remove();
+ m.querySelector('#cfo').onclick=()=>{m.remove();onOk()}}
+function render(){
+ if(sumView){if(S.done&&S.inn1&&(S.innings===2||S.so===2)){sumRender();return}sumView=false}
+ const r=rrr();
+ const bats=[S.striker,S.non].map(n=>{const x=S.batters[n],sr=x.balls?x.runs/x.balls*100:0;
+  return `<tr><td class="${n===S.striker?'strike':''}">${cn(n)}${n===S.striker?' *':''}</td><td>${x.runs}</td><td>${x.balls}</td><td>${x.fours}</td><td>${x.sixes}</td><td>${sr.toFixed(1)}</td></tr>`}).join('');
+ const all=S.order.map(n=>{const x=S.batters[n];const played=x.balls>0||x.out||n===S.striker||n===S.non;if(!played)return'';
+  const sr=x.balls?x.runs/x.balls*100:0;
+  return `<tr><td>${cn(n,typeof T==='undefined'?0:T)} <span class="mu">${x.out?esc(x.how||'out'):x.rh?'retired hurt':'not out'}</span></td><td>${x.runs}</td><td>${x.balls}</td><td>${x.fours}</td><td>${x.sixes}</td><td>${sr.toFixed(1)}</td></tr>`}).join('');
+ const head='<tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>';
+ const canBowl=n=>{const x=S.bow[n];if(x.balls<S.maxBO*6)return true;if(x.balls>=(S.maxBO+1)*6)return false;return S.bo.filter(m=>m!==n&&S.bow[m].balls>S.maxBO*6).length<(S.xtra||0)};
+ const last2=S.last2&&S.bo.some(m=>m!==S.last&&m!==S.last2&&canBowl(m))?S.last2:null;
+ const bhead='<tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>Dt</th><th>Wd</th><th>Nb</th></tr>';
+ const ovf=b=>`${Math.floor(b/6)}.${b%6}`;
+ const brow=n=>{const x=S.bow[n];const e=x.balls?x.runs/(x.balls/6):0;return `<tr><td>${cn(n)} <small class="mu">${TL[S.btype[n]]||''}</small></td><td>${ovf(x.balls)}</td><td>${x.m||0}</td><td>${x.runs}</td><td>${x.wk}</td><td>${e.toFixed(2)}</td><td>${x.dots||0}</td><td>${x.wd||0}</td><td>${x.nb||0}</td></tr>`};
+ const bowlAll=S.bo.filter(n=>S.bow[n].balls>0||n===S.cur).map(brow).join('');
+ const canRain=!S.so&&(S.innings===1||S.dlr1!=null);
+ const picker=S.need&&!S.done&&!rainP?`<div class="card noprint"><h2>Who bowls over ${S.ov+1}?</h2><div class="grid">${S.bo.map(n=>{const x=S.bow[n];const off=n===S.last||n===last2||!canBowl(n);return `<button data-bw="${esc(n)}" ${off?'disabled style="opacity:.4"':''}>${esc(n)}<br><small>${TL[S.btype[n]]||''} · ${ovf(x.balls)} ov</small></button>`}).join('')}</div><div class="sub">No consecutive overs · ${S.gully?'no over limit per bowler':'max '+S.maxBO+' overs each'+(S.xtra?`, and ${S.xtra} bowler${S.xtra>1?'s':''} may bowl 1 extra over`:'')}.</div><div class="grid" style="margin-top:10px"><button id="undo" class="small" style="grid-column:span 2">↩ Undo last ball</button><button id="end" class="small" style="grid-column:span 2">End innings</button></div>${canRain?'<button class="small" id="rain" style="width:100%;margin-top:10px">🌧️ Rain / overs reduced (D/L)</button>':''}</div>`:'';
+ const wpanel=askW&&!S.done&&!S.need?(roT?(()=>{
+ const outN=roWho==='non'?S.non:S.striker,surv=roWho==='non'?S.striker:S.non;
+ const avail=availB();
+ const hasF=['Caught','Stumped','Run out'].includes(roT),sk0=defSk(roT,roWho,0);
+ return `<div class="card"><h2>${roT}</h2>
+ ${hasF?`<input id="fld" list="fl" autocomplete="off" placeholder="${roT==='Stumped'?'Wicketkeeper':'Fielder'} (optional)" value="${roT==='Stumped'?esc(S.keeper||''):''}"><datalist id="fl">${[...new Set([...(S.fl||[]),S.keeper].filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}
+ ${roT==='Run out'?`<label>Runs completed before run out</label><select id="rcs">${[0,1,2,3].map(n=>`<option>${n}</option>`).join('')}</select>${wExt==='NB'?`<label>Those runs were</label><select id="rck"><option value="bat">Off the bat</option><option value="bye">Byes</option><option value="lb">Leg byes</option></select>`:''}`:''}
+ ${avail.length?`<label>New batter coming in</label><select id="nbs">${avail.map(nbOpt).join('')}</select><label>Who faces the next ball</label><select id="sk"><option value="surv"${sk0==='surv'?' selected':''}>${esc(surv)} (not out)</option><option value="new"${sk0==='new'?' selected':''}>${esc(avail[0])} (new batter)</option></select>`:''}
+ <div class="sub" style="margin-top:8px">${esc(outN)} is out</div>
+ <button class="pri" id="wconf">Confirm</button><button id="wcancel" style="width:100%;margin-top:8px">Cancel</button></div>`})()
+ :`<div class="card"><h2>How out?${wExt?(wExt==='WD'?' (on a wide)':' (on a no ball)'):''}</h2><div class="grid">${(S.fh?[]:wExt==='WD'?['Stumped','Hit wicket']:wExt==='NB'?[]:['Bowled','Caught','LBW','Stumped','Hit wicket']).map(t=>`<button data-wt="${t}|str">${t}</button>`).join('')}<button class="small" data-wt="Run out|str">Run out ${esc(S.striker)}</button><button class="small" data-wt="Run out|non">Run out ${esc(S.non)}</button><button id="wcancel">Cancel</button></div></div>`):'';
+ const wtags=Object.keys(S.wt||{}).length?`<div class="sub">Wickets: ${Object.entries(S.wt).map(([k,v])=>`<span class="tag">${k} ${v}</span>`).join(' ')}</div>`:'';
+ const btags=['seam','off','leg'].map(t=>{const bs=S.bo.filter(n=>S.btype[n]===t);if(!bs.length)return'';const w=bs.reduce((a,n)=>a+S.bow[n].wk,0),r=bs.reduce((a,n)=>a+S.bow[n].runs,0),bl=bs.reduce((a,n)=>a+S.bow[n].balls,0);return `<span class="tag">${TL[t]} ${w}/${r} (${ovf(bl)})</span>`}).join(' ');
+ const mres=resText(S);
+ const inn1card=S.inn1?`<details class="card"><summary><b>${esc(S.inn1.team||'1st innings')}: ${S.inn1.score}/${S.inn1.wk}</b> (${S.inn1.ov}.${S.inn1.lb} ov)</summary>${miniCard(S.inn1)}${(S.inn1.ovs||[]).length?'<button class="small" id="ovb1" style="margin-top:8px">📊 Team 1 over-by-over</button>':''}</details>`:'';
+ const chip=t=>`<span style="display:inline-block;min-width:26px;text-align:center;padding:2px 7px;margin:2px;border-radius:12px;background:var(--ac2);color:var(--tx);${/^W/.test(t)?'color:var(--rd);font-weight:700':''}">${esc(t)}</span>`;
+ const hasOb=S.ob&&S.ob.length;
+ const strip=`<div class="sub" style="margin-top:8px"><b>${hasOb?'Over '+(S.ov+1):S.prevOb?'Last over':'This over'}:</b> ${(hasOb?S.ob:(S.prevOb||[])).map(chip).join('')||'<span class="mu">-</span>'}</div>`;
+ const exx=S.ex||{wd:0,nb:0,b:0};
+ const extrasLine=`<div class="sub">Extras: <b>${exx.wd+exx.nb+exx.b+(exx.lb||0)}</b> (wd ${exx.wd}, nb ${exx.nb}, b ${exx.b}, lb ${exx.lb||0})</div>`;
+ const chgp=chgB&&!S.done&&!S.need?`<div class="card noprint"><h2>Change bowler (over ${S.ov+1}, ball ${S.lb})</h2><div class="grid">${S.bo.map(n=>{const x=S.bow[n];const off=n===S.cur||n===S.last||n===last2||!canBowl(n);return `<button data-cb="${esc(n)}" ${off?'disabled style="opacity:.4"':''}>${esc(n)}<br><small>${TL[S.btype[n]]||''} · ${ovf(x.balls)} ov</small></button>`}).join('')}</div><button id="ccx" style="width:100%;margin-top:10px">Cancel</button></div>`:'';
+ const exportCard=`<div class="card noprint"><h2>Share / export</h2><div class="grid"><button id="shr" class="small" style="grid-column:span 2">📤 Share</button><button id="cpy" class="small">📋 Copy</button><button id="dl" class="small">⬇ .txt</button></div><button id="pdf" class="small pri" style="margin-top:10px">📄 Save as PDF (with design)</button><button id="pdfm" class="small pri" style="margin-top:8px">🏆 Save full match PDF (2 pages)</button><textarea id="xt" rows="6" readonly style="display:none;margin-top:10px"></textarea><div class="sub" id="xmsg"></div></div>`;
+ let need='';
+ if(S.innings===2){const rn=Math.max(0,S.target-S.score),bl=S.maxOvers*6-ballsBowled();need=''}
+ const evBtn=(k,l)=>`<button class="ev ${mode===k?'on':''}" data-ev="${k}">${l}</button>`;
+ const rainPanel=rainP&&!S.done&&canRain?`<div class="card noprint"><h2>🌧️ Rain interruption</h2><div class="sub">${ovTxt()} ov bowled · ${S.maxOvers} ov allotted · ${S.score}/${S.wk}</div><label>Rain method</label><select id="rmeth"><option value="dls">DLS (standard)</option><option value="pw"${S.rm==='pw'?' selected':''}>Pitch-aware (PWR)</option></select><div class="sub">Pitch-aware also uses the pitch curve and wicket cost.</div><label>Revised total overs for this innings</label><input id="rno" type="number" min="1" value="${Math.max(1,S.maxOvers-1)}"><div id="rerr" style="color:var(--rd);font-weight:600;margin-top:8px"></div><button class="pri" id="rok">Apply and resume play</button><button class="small" id="rend" style="width:100%;margin-top:8px">${S.innings===1?'Innings cannot resume (end here)':'Match abandoned (par result)'}</button><button class="small" id="rcx" style="width:100%;margin-top:8px">Cancel</button></div>`:'';
+ app.innerHTML=`<div class="row hdr"><h1>🏏 ${S.team?esc(S.team)+' · ':''}${S.so?'Super Over '+S.so+(S.soN>1?' · round '+S.soN:''):(S.innings===1?'1st':'2nd')+' innings'}</h1><button id="menu" style="padding:8px 12px">☰ Matches</button></div>
+ ${S.done?`<div class="banner">${esc(S.result||'Innings ended')}${mres?`<br>🏆 ${esc(mres)}`:''}</div>`:''}
+ ${S.fh&&!S.done?'<div class="banner" style="background:var(--yl)">🔥 FREE HIT: only a run out is possible</div>':''}<div class="lay"><div class="cl c1">${inn1card}<div class="card score"><div class="row"><div><span class="big">${S.score}/${S.wk}</span></div><div style="text-align:right"><div style="font-size:22px;font-weight:700">${ovTxt()} <span class="mu" style="font-size:14px">/ ${S.maxOvers} ov</span></div></div></div>
+ <div class="sub">Run rate ${crr().toFixed(2)}${r!==null?` · Req rate ${r.toFixed(2)}`:''} · Partnership ${S.pr} (${S.pb})</div>${pitchLine(S.pitch)}${need}${dlsLine(S)}${ppLive(S)}${strip}</div>${fcHTML()}${chaseHTML()}${wpHTML()}
+ ${picker}${wpanel}${chgp}${rainPanel}${(()=>{if(!retP||S.done||S.need)return'';const av=availB();return `<div class="card noprint"><h2>Retire a batter</h2><label>Batter</label><select id="rtw"><option value="str">${esc(S.striker)} (striker)</option><option value="non">${esc(S.non)} (non-striker)</option></select><label>Type</label><select id="rtt"><option value="hurt">Retired hurt (not a wicket, may return later)</option><option value="out">Retired out (counts as a wicket)</option></select>${av.length?`<label>New batter coming in</label><select id="rnb">${av.map(nbOpt).join('')}</select>`:''}<div id="rte" style="color:var(--rd);font-weight:600;margin-top:8px"></div><button class="pri" id="rtc">Confirm</button><button id="rtx" style="width:100%;margin-top:8px">Cancel</button></div>`})()}
+ ${S.done||S.need||askW||chgB||retP||(rainP&&canRain)?'':`<div class="card noprint"><h2>Delivery type</h2>
+ <div class="grid" style="margin-bottom:6px;grid-template-columns:repeat(3,1fr)">${evBtn('RUN','Runs')}${evBtn('WD','Wide')}${evBtn('NB','No ball')}${evBtn('B','Bye')}${evBtn('LB','Leg bye')}<button class="w" id="wk">Wicket</button></div>
+ ${mode==='NB'?`<div class="grid" style="margin-bottom:6px;grid-template-columns:repeat(3,1fr)">${[['bat','Off the bat'],['bye','Byes'],['lb','Leg byes']].map(([k,l])=>`<button class="small ev ${nbk===k?'on':''}" data-nk="${k}">${l}</button>`).join('')}</div>`:''}
+ <h2>${mode==='RUN'?'Runs off the bat':mode==='WD'?'Extra runs on wide (besides the 1)':mode==='NB'?(nbk==='bat'?'Runs off the bat on no ball (besides the 1)':(nbk==='bye'?'Byes':'Leg byes')+' on no ball (besides the 1)'):mode==='LB'?'Leg byes':'Byes'}</h2>
+ <div class="grid">${[0,1,2,3,4,5,6].map(n=>`<button class="${n===4?'run4':n===6?'run6':''}" data-r="${n}">${n}</button>`).join('')}<button id="undo">↩ Undo</button></div>
+ <div class="acts"><button class="small" id="chb">🔄 Bowler</button><button class="small" id="ret">🚑 Retire</button>${canRain?'<button class="small" id="rain">🌧️ Rain</button>':''}<button class="small" id="end">End innings</button></div></div>`}
+ ${S.done&&S.inn1&&(S.innings===2||S.so===2)?'<button class="pri" id="sumb" style="margin:0 0 12px">📋 Match summary</button>':''}${S.done&&!S.so&&(S.ovs||[]).length?`<button class="pri" id="ovb" style="margin:0 0 12px">📊 Over-by-over ${S.innings===1?'predicted score & win %':'win %'}</button>`:''}${S.done&&S.so===2&&mres==='Super Over tied'?`<button class="pri" id="so3" style="margin:0 0 12px">⚡ Super Over tied · start another Super Over</button>`:''}${S.done&&S.so===1?`<button class="pri" id="so2" style="margin:0 0 12px">⚡ Super Over chase · target ${S.score+1}</button>`:''}${S.done&&S.innings===2&&!S.so&&/^Match tied/.test(mres)?`<button class="pri" id="so1" style="margin:0 0 12px">⚡ Start Super Over</button>`:''}${S.done&&S.innings===1&&!S.so?`<button class="pri" id="inn2" style="margin:0 0 12px">Start 2nd innings${S.dlLog&&S.dlLog.length?'':` · target ${S.score+1}`}</button>`:''}${S.done?`<div class="grid" style="margin-bottom:12px"><button id="undo2" class="small">↩ Undo last</button><button id="new" class="small" style="grid-column:span 3">New match</button></div>`:''}
+</div><div class="cl c2"> <div class="card noprint"><table>${head}${bats}</table></div>
+ <div class="card noprint"><h2>🎯 Bowling${S.need?' (over done)':''}</h2><table>${bhead}${brow(S.cur)}</table></div>
+ <div class="card noprint feedcard"><h2>Ball by ball</h2><div class="feed">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')||'<span class="mu">No balls yet</span>'}</div></div>
+</div><div class="cl c3"> <div class="card"><h2>Scorecard</h2><table>${head}${all}</table>${ptnDrop(S,'ptn')}${xiHTML()}
+ <div class="sub">Team runs: ${runTags(S)}</div>${wtags}${extrasLine}</div>
+ <div class="card"><h2>Bowling</h2><table>${bhead}${bowlAll}</table><div class="sub">By type: ${btags}</div></div>
+</div><div class="cl c4"> ${dlCard(S)}${ppCard(S)}<div class="card"><h2>Fall of wickets</h2>${S.fow.length?S.fow.map(f=>`<div style="padding:3px 0">${esc(f)}</div>`).join(''):'<span class="mu">None yet</span>'}</div>
+ ${S.done?`<div class="card"><h2>Run rate graph</h2>${graph(S)}</div>`:''}${exportCard}</div></div>`;
+ app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{mode=b.dataset.ev;nbk='bat';render()});
+ app.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{nbk=b.dataset.nk;render()});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>play(mode,parseInt(b.dataset.r),mode==='NB'?{kind:nbk}:undefined));
+ const g=id=>document.getElementById(id);
+ app.querySelectorAll('[data-bw]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.bw;S.need=false;render()});
+ if(g('wk'))g('wk').onclick=()=>{wExt=(mode==='WD'||mode==='NB')?mode:null;askW=true;roWho=null;roT=null;render()};
+ app.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{const[t,w]=b.dataset.wt.split('|');roT=t;roWho=w;render();return});
+ app.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>{const w=roWho,f=$('fld').value;roWho=null;roT=null;askW=false;play('W',0,{type:'Run out',who:w,runs:+b.dataset.ro,fielder:f})});
+ if(g('wcancel'))g('wcancel').onclick=()=>{askW=false;roWho=null;roT=null;wExt=null;render()};
+ if(g('wconf'))g('wconf').onclick=()=>{const t=roT,w=roWho,f=g('fld')?g('fld').value:'',rc=g('rcs')?+g('rcs').value:0,nb=g('nbs')?g('nbs').value:'',sk=g('sk')?g('sk').value:'',kind=g('rck')?g('rck').value:'bat',ext=wExt;roT=null;roWho=null;askW=false;wExt=null;play('W',0,{type:t,who:w,fielder:f,runs:rc,nb,strike:sk,ext,kind})};
+ if(g('rcs'))g('rcs').onchange=()=>{if(g('sk'))g('sk').value=defSk(roT,roWho,+g('rcs').value)};
+ if(g('nbs'))g('nbs').onchange=()=>{if(g('sk'))g('sk').options[1].textContent=g('nbs').value+' (new batter)'};
+ if(g('menu'))g('menu').onclick=()=>{askW=false;retP=false;setup()};
+ if(g('undo'))g('undo').onclick=undo;
+ if(g('undo2'))g('undo2').onclick=undo;
+ if(g('end'))g('end').onclick=()=>{if(confirmEnd()){H.push(JSON.stringify(S));S.done=true;S.result='Innings ended manually.';render()}};
+ if(g('new'))g('new').onclick=()=>setup();
+ if(g('sumb'))g('sumb').onclick=()=>{sumView=true;render()};
+ if(g('inn2'))g('inn2').onclick=()=>setup(S);if(g('ovb'))g('ovb').onclick=()=>ovPop();if(g('ovb1'))g('ovb1').onclick=()=>ovPop(S.inn1);
+ if(g('so1'))g('so1').onclick=()=>soSetup(1);
+ if(g('so2'))g('so2').onclick=()=>soSetup(2);if(g('so3'))g('so3').onclick=()=>soSetup(1);
+ app.querySelectorAll('[data-cb]').forEach(b=>b.onclick=()=>{H.push(JSON.stringify(S));S.cur=b.dataset.cb;S.log.unshift('🔄 Bowler change: '+S.cur);chgB=false;render()});
+ if(g('chb'))g('chb').onclick=()=>{chgB=true;render()};
+ if(g('ret'))g('ret').onclick=()=>{retP=true;render()};
+ if(g('rtx'))g('rtx').onclick=()=>{retP=false;render()};
+ if(g('rtc'))g('rtc').onclick=()=>doRetire(g('rtw').value,g('rtt').value,g('rnb')?g('rnb').value:'');
+ if(g('rain'))g('rain').onclick=()=>{rainP=true;render()};
+ if(g('rcx'))g('rcx').onclick=()=>{rainP=false;render()};
+ if(g('rok'))g('rok').onclick=()=>{const e=dlApply(parseInt(g('rno').value),false,g('rmeth').value);if(e){g('rerr').textContent=e;return}rainP=false;render()};
+ if(g('rend'))g('rend').onclick=()=>{dlApply(0,true,g('rmeth').value);rainP=false;render()};
+ if(g('ccx'))g('ccx').onclick=()=>{chgB=false;render()};
+ if(g('shr'))g('shr').onclick=async()=>{const t=textCard(S);try{if(navigator.share){await navigator.share({title:'Cricket scorecard',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}copyTxt(t)};
+ if(g('cpy'))g('cpy').onclick=()=>copyTxt(textCard(S));
+ if(g('dl'))g('dl').onclick=()=>dlTxt(textCard(S));
+ if(g('pdfm'))g('pdfm').onclick=async()=>{$('xmsg').textContent='Building match PDF…';let r;try{r=await makeMatchPdf()}catch(e){$('xmsg').textContent='Could not build the PDF here ('+((e&&e.message)||e)+'). Try Share or Copy.';return}$('xmsg').textContent=r==='declined'?'Save cancelled.':'Match PDF ready ✓'};
+ if(g('pdf'))g('pdf').onclick=async()=>{$('xmsg').textContent='Building PDF…';let r;try{r=await makePdf()}catch(e){$('xmsg').textContent='Could not build the PDF here ('+((e&&e.message)||e)+'). Try Share or Copy.';return}$('xmsg').textContent=r==='declined'?'Save cancelled.':'PDF ready ✓'};
+ save();
+}
+let endArm=0;
+function confirmEnd(){const t=Date.now();if(t-endArm<3000){endArm=0;return true}endArm=t;const b=document.getElementById('end');b.textContent='Tap again to confirm';return false}
+{const c=LS.get('cs_cur');if(c&&c.S&&!c.S.done&&!c.paused){S=c.S;H=c.H||[];render()}else setup()}
+
+// ===== PWA shell: version label, update check, service worker =====
+const APP_VER=+((document.querySelector('meta[name="app-version"]')||{}).content)||0;
+let VB='';
+const addVb=()=>{document.querySelectorAll('#app .vb').forEach(x=>x.remove());const h=document.querySelector('#app h1');if(h)h.insertAdjacentHTML('beforeend',' <small class="vb" style="font-weight:400;opacity:.8;font-size:11px">v'+APP_VER+(VB?' · '+VB:'')+'</small>')};
+{const o=setup;setup=function(p){o(p);addVb()};addVb()}
+const isHttp=location.protocol.startsWith('http');
+const ask=(w,v)=>{if(document.getElementById('updbar'))return;const d=document.createElement('div');d.id='updbar';
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:200;background:#06183a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px rgba(0,0,0,.35)';
+ d.innerHTML='<span>New version ready'+(v?' (v'+v+')':'')+'</span><span style="display:flex;gap:8px"><button type="button" id="updl" style="width:auto;padding:6px 12px">Later</button><button type="button" id="updn" class="pri" style="width:auto;padding:6px 12px;margin:0">Update now</button></span>';
+ document.body.appendChild(d);
+ d.querySelector('#updl').onclick=()=>d.remove();
+ d.querySelector('#updn').onclick=()=>{let r=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!r){r=true;location.reload()}});if(w)w.postMessage('skip');else location.reload()}};
+// Compare this copy with the website copy. The service worker always hands back the NEWER of network/cached, never an older one.
+const netVer=async()=>{try{const r=await fetch('index.html',{cache:'no-store'});if(!r.ok)return 0;const m=/name="app-version" content="(\d+)"/.exec(await r.text());return m?+m[1]:0}catch(e){return 0}};
+const chkVer=async()=>{if(!isHttp)return;const v=await netVer();VB=!v?'offline':v>APP_VER?'v'+v+' available':v===APP_VER?'matches website':'newer than website';addVb();if(v>APP_VER)ask(null,v)};
+if('serviceWorker' in navigator&&isHttp)window.addEventListener('load',()=>{
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  const watch=w=>w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)});
+  if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+  reg.addEventListener('updatefound',()=>reg.installing&&watch(reg.installing));
+  const chk=()=>{reg.update().catch(()=>{});chkVer()};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+  setInterval(chk,30*60*1000);chk();
+ }).catch(()=>{})});
+</script></body></html>
